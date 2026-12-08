@@ -4236,6 +4236,42 @@ footer {
     `).join('');
   }
 
+  function tirSirketiniCiz() {
+    const garajEl = document.getElementById('tir-garaj-grid');
+    const kamyonEl = document.getElementById('tir-kamyon-grid');
+    const romorkEl = document.getElementById('tir-romork-grid');
+    if (!garajEl || !kamyonEl || !romorkEl) return;
+    const cfg = V.TIR || {};
+    garajEl.innerHTML = (cfg.garajSeviyeleri || []).map((g) => `
+      <div class="card card-accent-cyan" style="margin-bottom:8px">
+        <div class="card-title-row"><h3>${esc(g.emoji)} ${esc(g.ad)}</h3><span class="val-cyan">Kapasite ${g.kamyonKapasite}</span></div>
+        <ul class="meta-list">
+          <li><span>Çarpan</span><span class="val">×${g.fiyatCarpani}</span></li>
+        </ul>
+      </div>
+    `).join('');
+    kamyonEl.innerHTML = (cfg.kamyonlar || []).map((k) => `
+      <div class="card" style="margin-bottom:8px">
+        <div class="card-title-row"><h3>${esc(k.emoji)} ${esc(k.ad)}</h3>${cmd(`!kamyonal ${k.no}`)}</div>
+        <ul class="meta-list">
+          <li><span>Fiyat</span><span class="val-gold">${fmt(k.fiyat)}</span></li>
+          <li><span>Kapasite</span><span class="val">${k.kapasite}</span></li>
+          <li><span>Hız</span><span class="val">${k.hiz} km/sa</span></li>
+          <li><span>Yakıt</span><span class="val">${k.yakit} /km</span></li>
+        </ul>
+      </div>
+    `).join('');
+    romorkEl.innerHTML = (cfg.romorklar || []).map((r) => `
+      <div class="card" style="margin-bottom:8px">
+        <div class="card-title-row"><h3>${esc(r.emoji)} ${esc(r.ad)}</h3>${cmd(`!romorkal ${r.no}`)}</div>
+        <ul class="meta-list">
+          <li><span>Fiyat</span><span class="val-gold">${fmt(r.fiyat)}</span></li>
+          <li><span>Bonus</span><span class="val">+%${Math.round((r.bonus || 0) * 100)}</span></li>
+        </ul>
+      </div>
+    `).join('');
+  }
+
   const BANKA_GORSELLERI = { mahalle: 'mahalle.jpg', anadolu: 'anadolu.jpg', throw: 'throw.jpg' };
 
   function ozelBankalariCiz() {
@@ -4752,6 +4788,7 @@ footer {
   meslekleriCiz();
   ozelBankalariCiz();
   ciftlikVeEvleriCiz();
+  tirSirketiniCiz();
   unvanlariCiz();
   ligiCiz();
   takimlariCiz();
