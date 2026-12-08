@@ -2335,7 +2335,7 @@ footer {
     samanFiyat: 50e3,
     isletmeler: [
       { no: 1, id: 'kucuk', ad: 'Küçük Çiftlik', emoji: '🏡', fiyat: 5e6,  inekLimit: 3,  tavukLimit: 10, koyunLimit: 5 },
-      { no: 2, id: 'orta',  ad: 'Orta Çiftlik',  emoji: '🏘️', fiyat: 20e6, inekLimit: 6,  tavukLimit: 25, koyunLimit: 5 },
+      { no: 2, id: 'orta',  ad: 'Orta Çiftlik',  emoji: '🏠', fiyat: 20e6, inekLimit: 8,  tavukLimit: 40, koyunLimit: 20 },
       { no: 3, id: 'buyuk', ad: 'Büyük Çiftlik', emoji: '🏰', fiyat: 50e6, inekLimit: 15, tavukLimit: 80, koyunLimit: 5 },
     ],
     inekler: [
@@ -2445,24 +2445,20 @@ footer {
     },
     garajSeviyeleri: [
       { no: 1, id: 'kucuk', ad: 'Küçük Garaj', emoji: '🏠', kamyonKapasite: 3,  fiyatCarpani: 1.0 },
-      { no: 2, id: 'orta',  ad: 'Orta Garaj',  emoji: '🏘️', kamyonKapasite: 5,  fiyatCarpani: 3.0 },
+      { no: 2, id: 'orta',  ad: 'Orta Garaj',  emoji: '🏠', kamyonKapasite: 5,  fiyatCarpani: 3.0 },
       { no: 3, id: 'buyuk', ad: 'Büyük Garaj', emoji: '🏰', kamyonKapasite: 10, fiyatCarpani: 8.0 },
     ],
     kamyonlar: [
-      { no: 1, id: 'kamyonet', ad: 'Küçük Çekici', emoji: '🚐', fiyat: 1.5e+06, kapasite: 8, hiz: 75, yakit: 0.25, motorSagligi: 100 },
-      { no: 2, id: 'orta', ad: 'Orta Çekici', emoji: '🚚', fiyat: 4e+06, kapasite: 18, hiz: 70, yakit: 0.35, motorSagligi: 100 },
-      { no: 3, id: 'agir', ad: 'Ağır Çekici', emoji: '🚛', fiyat: 8e+06, kapasite: 32, hiz: 62, yakit: 0.5, motorSagligi: 100 },
-      { no: 4, id: 'mega', ad: 'Mega Tır', emoji: '🚛', fiyat: 1.6e+07, kapasite: 60, hiz: 55, yakit: 0.7, motorSagligi: 100 },
-      { no: 5, id: 'scania', ad: 'Scania R', emoji: '🚛', fiyat: 2.2e+07, kapasite: 45, hiz: 68, yakit: 0.45, motorSagligi: 100 },
-      { no: 6, id: 'volvo', ad: 'Volvo FH', emoji: '🚛', fiyat: 2.4e+07, kapasite: 48, hiz: 66, yakit: 0.48, motorSagligi: 100 },
-      { no: 7, id: 'man', ad: 'MAN TGX', emoji: '🚛', fiyat: 2e+07, kapasite: 42, hiz: 70, yakit: 0.42, motorSagligi: 100 },
-      { no: 8, id: 'daf', ad: 'DAF XF', emoji: '🚛', fiyat: 1.9e+07, kapasite: 40, hiz: 72, yakit: 0.4, motorSagligi: 100 },
-      { no: 9, id: 'mercedes', ad: 'Mercedes Actros', emoji: '🚛', fiyat: 2.3e+07, kapasite: 46, hiz: 67, yakit: 0.46, motorSagligi: 100 },
-      { no: 10, id: 'renault', ad: 'Renault T', emoji: '🚛', fiyat: 1.7e+07, kapasite: 38, hiz: 74, yakit: 0.38, motorSagligi: 100 },
-      { no: 11, id: 'scania_s', ad: 'Scania S', emoji: '🚛', fiyat: 2.6e+07, kapasite: 50, hiz: 66, yakit: 0.50, motorSagligi: 100 },
-      { no: 12, id: 'volvo_vnl', ad: 'Volvo VNL', emoji: '🚛', fiyat: 2.7e+07, kapasite: 52, hiz: 64, yakit: 0.52, motorSagligi: 100 },
-      { no: 13, id: 'iveco', ad: 'Iveco Stralis', emoji: '🚛', fiyat: 1.8e+07, kapasite: 40, hiz: 70, yakit: 0.40, motorSagligi: 100 },
-      { no: 14, id: 'kenworth', ad: 'Kenworth W900', emoji: '🚛', fiyat: 2.8e+07, kapasite: 55, hiz: 62, yakit: 0.55, motorSagligi: 100 },
+      { no: 1, id: 'scania', ad: 'Scania R', emoji: '🚛', fiyat: 2.2e+07, kapasite: 45, hiz: 68, yakit: 0.45, motorSagligi: 100 },
+      { no: 2, id: 'volvo', ad: 'Volvo FH', emoji: '🚛', fiyat: 2.4e+07, kapasite: 48, hiz: 66, yakit: 0.48, motorSagligi: 100 },
+      { no: 3, id: 'man', ad: 'MAN TGX', emoji: '🚛', fiyat: 2e+07, kapasite: 42, hiz: 70, yakit: 0.42, motorSagligi: 100 },
+      { no: 4, id: 'daf', ad: 'DAF XF', emoji: '🚛', fiyat: 1.9e+07, kapasite: 40, hiz: 72, yakit: 0.4, motorSagligi: 100 },
+      { no: 5, id: 'mercedes', ad: 'Mercedes Actros', emoji: '🚛', fiyat: 2.3e+07, kapasite: 46, hiz: 67, yakit: 0.46, motorSagligi: 100 },
+      { no: 6, id: 'renault', ad: 'Renault T', emoji: '🚛', fiyat: 1.7e+07, kapasite: 38, hiz: 74, yakit: 0.38, motorSagligi: 100 },
+      { no: 7, id: 'scania_s', ad: 'Scania S', emoji: '🚛', fiyat: 2.6e+07, kapasite: 50, hiz: 66, yakit: 0.50, motorSagligi: 100 },
+      { no: 8, id: 'volvo_vnl', ad: 'Volvo VNL', emoji: '🚛', fiyat: 2.7e+07, kapasite: 52, hiz: 64, yakit: 0.52, motorSagligi: 100 },
+      { no: 9, id: 'iveco', ad: 'Iveco Stralis', emoji: '🚛', fiyat: 1.8e+07, kapasite: 40, hiz: 70, yakit: 0.40, motorSagligi: 100 },
+      { no: 10, id: 'kenworth', ad: 'Kenworth W900', emoji: '🚛', fiyat: 2.8e+07, kapasite: 55, hiz: 62, yakit: 0.55, motorSagligi: 100 },
     ],
     romorklar: [
       { no: 1, id: 'tenteli', ad: 'Tenteli Perdeli', emoji: '📦', fiyat: 2e+06, bonus: 0.2 },
@@ -3381,6 +3377,40 @@ footer {
           <div class="grid g-3" id="evler-grid"></div>
           <div class="note-box">
             <strong>Emlak Kuralı:</strong> En fazla <strong>${V.EVLER.maxEv} ev</strong> alabilirsin. Aldığın evi ${cmd('!kirayaver 1')} ile kiraya verdiğinde her yayın saatinde kira nakdine geçer. Satmak istersen ${cmd('!evsat 1')} %${Math.round(V.EVLER.satisIadeOran * 100)} iade verir.
+          </div>
+        </section>
+
+        <!-- 9b. TIR SIRKETI -->
+        <section class="section reveal" id="tir-sirketi">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">${ico('truck')} Bölüm 09b · Tır Şirketi &amp; Lojistik</div>
+              <h2>ETS2 Tarzı Tır Şirketi</h2>
+              <p class="section-desc">Türkiye'nin 81 ilinden birinde garaj kur, markalı çekiciler al, römork tak, iş al ve mesafeye göre gelir kazan. Tüm işlemler chat komutlarıyla.</p>
+            </div>
+          </div>
+
+          <div class="grid g-3">
+            <div class="card card-accent-cyan">
+              <h3>🏠 Garaj Seviyeleri</h3>
+              <div id="tir-garaj-grid"></div>
+            </div>
+            <div class="card card-accent-green">
+              <h3>🚛 Markalı Çekiciler</h3>
+              <div id="tir-kamyon-grid"></div>
+            </div>
+            <div class="card card-accent-gold">
+              <h3>📦 Römorklar</h3>
+              <div id="tir-romork-grid"></div>
+            </div>
+          </div>
+
+          <div style="height:12px"></div>
+          <div class="note-box">
+            <strong>Komutlar:</strong> ${cmd('!garajal <il>')} · ${cmd('!garaj')} · ${cmd('!garajsat')} · ${cmd('!garajyukselt')} · ${cmd('!kamyonal <no>')} · ${cmd('!kamyonsat <slot>')} · ${cmd('!romorkal <no>')} · ${cmd('!romorkver <slot> <kamyon|@kişi>')} · ${cmd('!isler')} · ${cmd('!isal <teklif> <kamyon>')} · ${cmd('!isbitir <kamyon>')} · ${cmd('!tamir <slot>')} · ${cmd('!mesafe <il>')} · ${cmd('!git <il>')} · ${cmd('!deneyim')} · ${cmd('!konvoyolustur')} · ${cmd('!konvoydavet @kişi')}
+          </div>
+          <div class="note-box">
+            <strong>Not:</strong> Batı illeri pahalı (resmi işler), doğu illeri ucuz (kaçak riski). Mesafe haversine ×1.35 yol çarpanı. İş tamamlanınca garaj hedef ilde kalır (ışınlanma yok); ${cmd('!git <il>')} ile seyahat. Kendi römorkun bonus verir; römorksuz işler işveren römorkuyla yapılır, bonus yok.
           </div>
         </section>
 
