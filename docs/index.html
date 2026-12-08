@@ -1932,6 +1932,58 @@ footer {
   filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
 }
 
+/* ---- Topbar dropdowns, hamburger, scroll-spy ---- */
+.nav-dropdown { position: relative; display: inline-block; }
+.nav-drop-btn {
+  background: transparent; border: none; color: var(--mut);
+  font: inherit; font-size: 12.5px; font-weight: 600;
+  padding: 6px 10px; border-radius: 8px; cursor: pointer;
+  white-space: nowrap; transition: background 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+.nav-drop-btn:hover, .nav-drop-btn:focus-visible { background: rgba(255,255,255,0.06); color: var(--fg); }
+.nav-drop-menu {
+  position: absolute; top: 100%; left: 0; min-width: 180px;
+  background: var(--bg-elev); border: 1px solid var(--line-strong);
+  border-radius: 10px; padding: 6px; margin-top: 4px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.55);
+  display: none; flex-direction: column; gap: 2px; z-index: 200;
+}
+.nav-dropdown.open .nav-drop-menu { display: flex; }
+.nav-drop-menu a {
+  padding: 7px 10px; border-radius: 7px; font-size: 12.5px;
+  font-weight: 600; color: var(--mut); white-space: nowrap;
+  transition: background 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+.nav-drop-menu a:hover, .nav-drop-menu a:focus-visible { background: rgba(255,255,255,0.06); color: var(--fg); }
+.nav-drop-menu a.active { background: var(--gold-dim); color: var(--gold); }
+.nav-drop-btn.active { background: var(--gold-dim); color: var(--gold); }
+
+.nav-hamburger {
+  display: none; background: var(--panel); border: 1px solid var(--line-strong);
+  color: var(--fg); border-radius: 8px; padding: 6px 10px;
+  font-size: 18px; line-height: 1; cursor: pointer;
+}
+.nav-hamburger:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+@media (max-width: 1023px) {
+  .nav-hamburger { display: inline-flex; align-items: center; }
+  .nav-links {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 4px;
+    background: var(--bg-elev); border-bottom: 1px solid var(--line);
+    padding: 10px 12px; z-index: 150;
+  }
+  .nav-links.open { display: flex; }
+  .nav-dropdown { display: block; width: 100%; }
+  .nav-drop-btn { width: 100%; text-align: left; }
+  .nav-drop-menu {
+    position: static; box-shadow: none; border: none;
+    background: transparent; padding: 0 0 0 12px; margin-top: 2px;
+    display: none;
+  }
+  .nav-dropdown.open .nav-drop-menu { display: flex; }
+}
+
 </style>
 </head>
 <body>
@@ -3367,21 +3419,37 @@ footer {
             <span class="brand-badge">${ico('pickaxe', 'ico ico-lg')}</span>
             <span>TRXAE MADENİ</span>
           </a>
-          <nav class="nav-links" aria-label="Bölüm Gezinmesi">
-            <a href="#baslangic">Başlangıç</a>
-            <a href="#komutlar">Komutlar</a>
-            <a href="#kazi-sistemi">Kazı &amp; Büyü</a>
-            <a href="#katalog">Eşyalar</a>
-            <a href="#kasa">Kasa</a>
-            <a href="#kumar">Şans Oyunları</a>
-            <a href="#ekonomi">Ekonomi &amp; Meslek</a>
-            <a href="#ozel-banka">Özel Banka</a>
-            <a href="#ciftlik-ev">Çiftlik &amp; Ev</a>
-            <a href="#tir-sirketi">Tır Şirketi</a>
-            <a href="#makro">MAKRO</a>
-            <a href="#sosyal">Sosyal</a>
-            <a href="#lig">Lig</a>
-            <a href="#sss">SSS</a>
+          <button type="button" class="nav-hamburger" id="nav-hamburger" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav-links">☰</button>
+          <nav class="nav-links" id="nav-links" aria-label="Bölüm Gezinmesi">
+            <a href="#baslangic" data-section="baslangic">Başlangıç</a>
+            <div class="nav-dropdown" data-group="oyun">
+              <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">Oyun ▾</button>
+              <div class="nav-drop-menu">
+                <a href="#komutlar" data-section="komutlar">Komutlar</a>
+                <a href="#kazi-sistemi" data-section="kazi-sistemi">Kazı &amp; Büyü</a>
+                <a href="#katalog" data-section="katalog">Eşyalar</a>
+                <a href="#kasa" data-section="kasa">Kasa</a>
+                <a href="#kumar" data-section="kumar">Şans Oyunları</a>
+              </div>
+            </div>
+            <div class="nav-dropdown" data-group="ekonomi">
+              <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">Ekonomi ▾</button>
+              <div class="nav-drop-menu">
+                <a href="#ekonomi" data-section="ekonomi">Ekonomi &amp; Meslek</a>
+                <a href="#ozel-banka" data-section="ozel-banka">Özel Banka</a>
+                <a href="#ciftlik-ev" data-section="ciftlik-ev">Çiftlik &amp; Ev</a>
+                <a href="#tir-sirketi" data-section="tir-sirketi">Tır Şirketi</a>
+                <a href="#makro" data-section="makro">MAKRO</a>
+              </div>
+            </div>
+            <div class="nav-dropdown" data-group="topluluk">
+              <button type="button" class="nav-drop-btn" aria-haspopup="true" aria-expanded="false">Topluluk ▾</button>
+              <div class="nav-drop-menu">
+                <a href="#sosyal" data-section="sosyal">Sosyal</a>
+                <a href="#lig" data-section="lig">Lig</a>
+                <a href="#sss" data-section="sss">SSS</a>
+              </div>
+            </div>
           </nav>
           <button type="button" class="cmd-k-btn" id="open-palette" aria-label="Hızlı Arama Aç">
             ${ico('search')}
@@ -5497,6 +5565,60 @@ footer {
       takimlariCiz();
     });
 
+    // Topbar: hamburger + dropdownlar
+    const hamburger = document.getElementById('nav-hamburger');
+    const navLinksEl = document.getElementById('nav-links');
+    if (hamburger && navLinksEl) {
+      hamburger.addEventListener('click', () => {
+        const acik = navLinksEl.classList.toggle('open');
+        hamburger.setAttribute('aria-expanded', String(acik));
+        hamburger.textContent = acik ? '✕' : '☰';
+      });
+    }
+    document.querySelectorAll('.nav-dropdown').forEach((dd) => {
+      const btn = dd.querySelector('.nav-drop-btn');
+      if (!btn) return;
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const acik = dd.classList.toggle('open');
+        btn.setAttribute('aria-expanded', String(acik));
+      });
+    });
+    if (navLinksEl) {
+      navLinksEl.addEventListener('click', (e) => {
+        if (e.target.closest('a') && navLinksEl.classList.contains('open')) {
+          navLinksEl.classList.remove('open');
+          if (hamburger) { hamburger.setAttribute('aria-expanded', 'false'); hamburger.textContent = '☰'; }
+        }
+      });
+    }
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.nav-dropdown')) {
+        document.querySelectorAll('.nav-dropdown.open').forEach((dd) => {
+          dd.classList.remove('open');
+          const b = dd.querySelector('.nav-drop-btn');
+          if (b) b.setAttribute('aria-expanded', 'false');
+        });
+      }
+      if (navLinksEl && navLinksEl.classList.contains('open') && !e.target.closest('.nav-links') && !e.target.closest('.nav-hamburger')) {
+        navLinksEl.classList.remove('open');
+        if (hamburger) { hamburger.setAttribute('aria-expanded', 'false'); hamburger.textContent = '☰'; }
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.nav-dropdown.open').forEach((dd) => {
+          dd.classList.remove('open');
+          const b = dd.querySelector('.nav-drop-btn');
+          if (b) b.setAttribute('aria-expanded', 'false');
+        });
+        if (navLinksEl && navLinksEl.classList.contains('open')) {
+          navLinksEl.classList.remove('open');
+          if (hamburger) { hamburger.setAttribute('aria-expanded', 'false'); hamburger.textContent = '☰'; }
+        }
+      }
+    });
+
     // Command Palette (Ctrl+K)
     document.getElementById('open-palette').addEventListener('click', () => paletAc(true));
     document.getElementById('palette-backdrop').addEventListener('click', (e) => {
@@ -5553,6 +5675,12 @@ footer {
       }
       for (const a of navLinks) {
         a.classList.toggle('active', a.getAttribute('href') === `#${aktifId}`);
+      }
+      for (const dd of document.querySelectorAll('.nav-dropdown')) {
+        const btn = dd.querySelector('.nav-drop-btn');
+        if (!btn) continue;
+        const aktif = !!dd.querySelector(`a[data-section="${aktifId}"]`);
+        btn.classList.toggle('active', aktif);
       }
     };
     window.addEventListener('scroll', guncelleKaydirma, { passive: true });
