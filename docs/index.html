@@ -4164,6 +4164,10 @@ footer {
                   <th>Kısaltma</th>
                   <th>Güç</th>
                   <th>Saha</th>
+                  <th class="num">O</th>
+                  <th class="num">G</th>
+                  <th class="num">B</th>
+                  <th class="num">M</th>
                   <th class="num">Puan</th>
                   <th class="num">Fiyat</th>
                 </tr>
@@ -4182,6 +4186,10 @@ footer {
                   <th>Kısaltma</th>
                   <th>Güç</th>
                   <th>Saha</th>
+                  <th class="num">O</th>
+                  <th class="num">G</th>
+                  <th class="num">B</th>
+                  <th class="num">M</th>
                   <th class="num">Puan</th>
                   <th class="num">Fiyat</th>
                 </tr>
@@ -5248,6 +5256,10 @@ footer {
           <strong class="val-cyan">${t.guc}/${V.LIG.gucTavan}</strong>
         </td>
         <td class="saha-cell">${saha || '<span style="color:var(--faint)">—</span>'}</td>
+        <td class="num">${(t.galibiyet || 0) + (t.maglubiyet || 0) + (t.beraberlik || 0)}</td>
+        <td class="num">${(t.galibiyet || 0) + (t.penGalibiyet || 0)}</td>
+        <td class="num">${t.beraberlik || 0}</td>
+        <td class="num">${(t.maglubiyet || 0) + (t.penMaglubiyet || 0)}</td>
         <td class="num">${t.puan}</td>
         <td class="num val-gold">${fmt(t.fiyat)}</td>
       </tr>`;
@@ -5272,7 +5284,7 @@ footer {
       if (!el) return;
       el.innerHTML = liste.length
         ? liste.map(takimSatiri).join('')
-        : `<tr><td colspan="7" style="color:var(--mut)">Eşleşen kulüp bulunamadı.</td></tr>`;
+        : `<tr><td colspan="11" style="color:var(--mut)">Eşleşen kulüp bulunamadı.</td></tr>`;
     };
 
     yaz('takimlar-tbody', filtrele(tum.filter((t) => t.lig === 1)));
