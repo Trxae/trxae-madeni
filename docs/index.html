@@ -2412,7 +2412,36 @@ footer {
     return s;
   }
 
-  const VERI = { NADIRLIK, ESYALAR, KAZMALAR, KATMANLAR, MARKET, BAKKAL, VERGI, TEFECI, MESLEKLER, MESLEK_AYAR, LIG, PATLATMA, ASANSOR, ALTIN_YATIRIM, EVLER, CIFTLIK, CARK, OLAYLAR, FLAS_ETKINLIKLER, FLAS_AYAR, BUYULER, BUYU_AYAR, HAVA_DURUMLARI, HAVA_AYAR, AYARLAR, KUMAR, BANKA, OZEL_BANKALAR, SOSYAL, YARIS, KALDIRILAN, GERCEK_ODUL, SATILAMAZ_ESYALAR, UNVANLAR, KASA, KAPLAMALAR, katmanSanslari };
+  // ---- Tır Şirketi (kamyon filosu, şoförler, yük taşıma) ---------------------------
+  const TIR = {
+    depoSaat: 6,
+    maxSofor: 12,
+    soforPay: 0.35,
+    satisIadeOran: 0.50,
+    maasEnCok: 2e6,
+    maasVarsayilan: { kucuk: 80e3, orta: 150e3, buyuk: 250e3 },
+    pasifGelirDakika: 1000, // kamyon başına dakikalık temel gelir çarpanı
+    sirketler: [
+      { no: 1, id: 'kucuk', ad: 'Küçük Tır Şirketi', emoji: '🚛', fiyat: 8e6,  kamyonLimit: 3,  soforLimit: 2 },
+      { no: 2, id: 'orta',  ad: 'Orta Tır Şirketi',  emoji: '🚚', fiyat: 25e6, kamyonLimit: 8,  soforLimit: 5 },
+      { no: 3, id: 'buyuk', ad: 'Büyük Tır Şirketi', emoji: '🚛', fiyat: 60e6, kamyonLimit: 20, soforLimit: 12 },
+    ],
+    kamyonlar: [
+      { no: 1, id: 'kamyonet', ad: 'Kamyonet',   emoji: '🚐', fiyat: 2e6,  kapasite: 5,  hiz: 1.0 },
+      { no: 2, id: 'tir',      ad: 'Tır',        emoji: '🚛', fiyat: 6e6,  kapasite: 15, hiz: 0.9 },
+      { no: 3, id: 'cekici',    ad: 'Çekici',     emoji: '🚚', fiyat: 12e6, kapasite: 30, hiz: 0.8 },
+      { no: 4, id: 'mega',      ad: 'Mega Tır',   emoji: '🚛', fiyat: 25e6, kapasite: 60, hiz: 0.7 },
+    ],
+    yukler: [
+      { no: 1, id: 'genel',     ad: 'Genel Yük',       emoji: '📦', fiyat: 5e3,  sureDk: 30 },
+      { no: 2, id: 'gida',      ad: 'Gıda',            emoji: '🍎', fiyat: 8e3,  sureDk: 20 },
+      { no: 3, id: 'insaat',    ad: 'İnşaat Malzemesi', emoji: '🧱', fiyat: 12e3, sureDk: 45 },
+      { no: 4, id: 'tehlikeli', ad: 'Tehlikeli Madde',  emoji: '⚠️', fiyat: 25e3, sureDk: 60 },
+      { no: 5, id: 'degerli',   ad: 'Değerli Eşya',     emoji: '💎', fiyat: 50e3, sureDk: 90 },
+    ],
+  };
+
+  const VERI = { NADIRLIK, ESYALAR, KAZMALAR, KATMANLAR, MARKET, BAKKAL, VERGI, TEFECI, MESLEKLER, MESLEK_AYAR, LIG, PATLATMA, ASANSOR, ALTIN_YATIRIM, EVLER, CIFTLIK, TIR, CARK, OLAYLAR, FLAS_ETKINLIKLER, FLAS_AYAR, BUYULER, BUYU_AYAR, HAVA_DURUMLARI, HAVA_AYAR, AYARLAR, KUMAR, BANKA, OZEL_BANKALAR, SOSYAL, YARIS, KALDIRILAN, GERCEK_ODUL, SATILAMAZ_ESYALAR, UNVANLAR, KASA, KAPLAMALAR, katmanSanslari };
   if (typeof module !== 'undefined') module.exports = VERI;
   if (typeof window !== 'undefined') window.KAZI_VERI = VERI;
 })();
