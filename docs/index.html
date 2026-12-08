@@ -3935,12 +3935,49 @@ footer {
           <div class="grid g-4" id="tir-dorse-grid"></div>
 
           <div style="height:12px"></div>
+          <div class="grid g-2">
+            <div class="card card-soft">
+              <h3>Tır Ekonomisi &amp; Kurallar</h3>
+              <ul class="meta-list">
+                <li><span>Yakıt</span><span class="val">${V.TIR.yakitFiyat} TL / km</span></li>
+                <li><span>Tamir</span><span class="val">${V.TIR.tamirFiyat} TL / sağlık puanı</span></li>
+                <li><span>Arıza eşiği</span><span class="val">%${V.TIR.arizaEsigi} motor sağlığı</span></li>
+                <li><span>Yol çarpanı</span><span class="val">×${V.TIR.yolCarpani}</span></li>
+                <li><span>Kaçak cezası</span><span class="val">%${Math.round(V.TIR.kacakCeza * 100)} değer + %${Math.round(V.TIR.kacakElKonmaSans * 100)} el koyma</span></li>
+                <li><span>Deneyim</span><span class="val">${V.TIR.deneyim.xpIsBasina} XP / km · ${V.TIR.deneyim.maxSeviye} seviye</span></li>
+                <li><span>Konvoy</span><span class="val">${V.TIR.konvoy.minUye}-${V.TIR.konvoy.maxUye} üye · +%${Math.round(V.TIR.konvoy.bonusCarpani * 100)}/üye</span></li>
+                <li><span>Şoför payı</span><span class="val">%${Math.round(V.TIR.soforPay * 100)} iş gelirinden</span></li>
+                <li><span>Satış iadesi</span><span class="val">%${Math.round(V.TIR.satisIadeOran * 100)}</span></li>
+                <li><span>Pasif gelir</span><span class="val">her ${V.TIR.pasifGelirDakika} yay. dk</span></li>
+              </ul>
+            </div>
+            <div class="card card-soft">
+              <h3>MAKRO Ekonomisi (Doğu)</h3>
+              <ul class="meta-list">
+                <li><span>Ödül çarpanı</span><span class="val">×${V.TIR.makro.odulCarpani}</span></li>
+                <li><span>Polis riski</span><span class="val">Batı %${Math.round(V.TIR.makro.polisRisk.bati * 100)} · Orta %${Math.round(V.TIR.makro.polisRisk.orta * 100)} · Doğu %${Math.round(V.TIR.makro.polisRisk.dogu * 100)}</span></li>
+                <li><span>Komisyon</span><span class="val">%${Math.round(V.TIR.makro.komisyon.yabanci * 100)} → %${Math.round(V.TIR.makro.komisyon.aile * 100)} (itibar)</span></li>
+                <li><span>Haraç</span><span class="val">%${Math.round(V.TIR.makro.harac.yabanci * 100)} → %0 (Aile)</span></li>
+                <li><span>Vergi</span><span class="val">%${Math.round(V.TIR.makro.vergiOrani * 100)} / hafta (garaj başı)</span></li>
+                <li><span>Konvoy bonusu</span><span class="val">+%${Math.round(V.TIR.makro.konvoyBonus * 100)}</span></li>
+                <li><span>Konvoy süre</span><span class="val">×${V.TIR.makro.konvoySureCarpani}</span></li>
+                <li><span>İtibar artışı</span><span class="val">+${V.TIR.makro.itibarArtis} / saat</span></li>
+                <li><span>İtibar azalışı</span><span class="val">-${V.TIR.makro.itibarAzalis} / saat</span></li>
+                <li><span>Zaman aşımı</span><span class="val">${V.TIR.makro.itibarZamanAsimi} gün</span></li>
+              </ul>
+            </div>
+          </div>
+          <div style="height:12px"></div>
           <div class="note-box">
             <strong>Komutlar:</strong> ${cmd('!garajal <il>')} · ${cmd('!garaj')} · ${cmd('!garajsat')} · ${cmd('!garajyukselt')} · ${cmd('!kamyonal <no>')} · ${cmd('!kamyonsat <slot>')} · ${cmd('!dorseal <no>')} · ${cmd('!dorsever <slot> <kamyon|@kişi>')} · ${cmd('!isler')} · ${cmd('!isal <teklif> <kamyon>')} · ${cmd('!isbitir <kamyon>')} · ${cmd('!tamir <slot>')} · ${cmd('!mesafe <il>')} · ${cmd('!git <il>')} · ${cmd('!deneyim')} · ${cmd('!konvoyolustur')} · ${cmd('!konvoydavet @kişi')}
           </div>
           <div class="note-box">
-            <strong>Not:</strong> Batı illeri pahalı (resmi işler), doğu illeri ucuz (kaçak riski). Mesafe haversine ×1.35 yol çarpanı. İş tamamlanınca garaj hedef ilde kalır (ışınlanma yok); ${cmd('!git <il>')} ile seyahat. Kendi dorseun bonus verir; dorsesuz işler işveren dorseuyla yapılır, bonus yok.
+            <strong>MAKRO Komutları:</strong> ${cmd('!makroisler')} · ${cmd('!makroisal <no> <kamyon>')} · ${cmd('!makroanlasma')} · ${cmd('!makroyakınlık')} · ${cmd('!makroharaç')} · ${cmd('!makrohat')} · ${cmd('!makroaile')}
           </div>
+          <div class="note-box">
+            <strong>Not:</strong> Batı illeri pahalı (resmi işler), doğu illeri ucuz (kaçak riski). Mesafe haversine ×1.35 yol çarpanı. İş tamamlanınca garaj hedef ilde kalır (ışınlanma yok); ${cmd('!git <il>')} ile seyahat. Kendi dorseun bonus verir; dorsesiz işler işveren dorseuyla yapılır, bonus yok. MAKRO işleri %30-50 daha fazla öder ama polis riski taşır; konvoy halinde polis dokunamaz (%35 daha uzun sürer). MAKRO dışı doğu işleri haraç riski taşır. Her ${V.TIR.pasifGelirDakika} yay. dk garaj başına pasif gelir ödenir; ${V.TIR.maasEnCok} TL'ye kadar şoför maaşı atanabilir.
+          </div>
+
         </section>
 
         <!-- 9b2. MAKRO — DOGUNUN TEKELI -->
@@ -3955,7 +3992,7 @@ footer {
 
           <div class="makro-hero">
             <div class="makro-photo">
-              <img src="${yol('tir/makro.jpg')}" alt="MAKRO — Doğunun Tekeli" loading="lazy" />
+              <img src="${yol('tir/makro.webp')}" alt="MAKRO — Doğunun Tekeli" loading="lazy" />
               <div class="makro-photo-overlay">
                 <div class="makro-name">MAKRO</div>
                 <div class="makro-title">Doğunun Tekeli · Aile Reisi</div>
