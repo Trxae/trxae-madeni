@@ -1705,6 +1705,144 @@ footer {
   font-size: 11px;
 }
 
+.makro-itibar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.makro-itibar-levels {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.makro-itibar-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.makro-itibar-aile {
+  border-color: rgba(239, 68, 68, 0.3);
+  background: rgba(239, 68, 68, 0.06);
+}
+
+.makro-itibar-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  border: 2px solid;
+}
+
+.makro-itibar-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.makro-itibar-name {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.makro-itibar-range {
+  font-size: 11px;
+  color: var(--mut);
+  margin-top: 1px;
+}
+
+.makro-itibar-perks {
+  font-size: 11px;
+  color: var(--mut);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.makro-itibar-note {
+  font-size: 12px;
+  color: var(--mut);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  line-height: 1.6;
+}
+
+.makro-itibar-note strong {
+  color: var(--text);
+}
+
+.makro-risk-wrap {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+.makro-risk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.makro-risk-table th,
+.makro-risk-table td {
+  padding: 10px 14px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.makro-risk-table th {
+  background: var(--panel);
+  font-weight: 700;
+  font-size: 12.5px;
+  text-align: center;
+}
+
+.makro-risk-table th:first-child,
+.makro-risk-table td:first-child {
+  text-align: left;
+}
+
+.makro-risk-table .makro-risk-highlight {
+  background: rgba(139, 0, 0, 0.06);
+}
+
+.makro-risk-table .highlight-gold {
+  color: #d4af37;
+  font-weight: 700;
+}
+
+.makro-risk-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.makro-risk-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+@media (max-width: 720px) {
+  .makro-itibar-levels {
+    grid-template-columns: 1fr;
+  }
+  .makro-risk-table {
+    font-size: 11.5px;
+  }
+  .makro-risk-table th,
+  .makro-risk-table td {
+    padding: 8px 10px;
+  }
+}
+
 .makro-compare-wrap {
   overflow-x: auto;
   border-radius: 12px;
@@ -3797,6 +3935,97 @@ footer {
           <div style="height:12px"></div>
           <div class="note-box" style="border-color:rgba(139,0,0,0.3);background:rgba(139,0,0,0.06)">
             <strong>⚠️ Uyarı:</strong> MAKRO'nun bölgesinde MAKRO dışı iş yapmak <strong>haraç</strong> riski taşır. İtibar seviyesi düşükse %25-40 haraç kesilir. MAKRO ile iyi ilişki kurmak ("Aile" seviyesi) haraçtan muaf tutar.
+          </div>
+
+          <h3 class="subhead">⭐ MAKRO İtibar Sistemi</h3>
+          <div class="makro-itibar-wrap">
+            <div class="makro-itibar-levels">
+              <div class="makro-itibar-card">
+                <div class="makro-itibar-badge" style="background:rgba(120,120,120,0.2);border-color:rgba(120,120,120,0.4)">👤</div>
+                <div class="makro-itibar-info">
+                  <div class="makro-itibar-name">Yabancı</div>
+                  <div class="makro-itibar-range">0 – 50 puan</div>
+                  <div class="makro-itibar-perks">Sadece düşük değerli işler · Haraç %40 · Komisyon %25</div>
+                </div>
+              </div>
+              <div class="makro-itibar-card">
+                <div class="makro-itibar-badge" style="background:rgba(59,130,246,0.15);border-color:rgba(59,130,246,0.4)">🤝</div>
+                <div class="makro-itibar-info">
+                  <div class="makro-itibar-name">Tanınmış</div>
+                  <div class="makro-itibar-range">50 – 150 puan</div>
+                  <div class="makro-itibar-perks">Orta değerli işler · Haraç %25 · Komisyon %20 · %5 komisyon indirimi</div>
+                </div>
+              </div>
+              <div class="makro-itibar-card">
+                <div class="makro-itibar-badge" style="background:rgba(212,175,55,0.15);border-color:rgba(212,175,55,0.4)">⭐</div>
+                <div class="makro-itibar-info">
+                  <div class="makro-itibar-name">Güvenilir</div>
+                  <div class="makro-itibar-range">150 – 300 puan</div>
+                  <div class="makro-itibar-perks">Yüksek değerli işler · Haraç %10 · Komisyon %15 · MAKRO hattı erişimi</div>
+                </div>
+              </div>
+              <div class="makro-itibar-card makro-itibar-aile">
+                <div class="makro-itibar-badge" style="background:rgba(239,68,68,0.15);border-color:rgba(239,68,68,0.4)">👑</div>
+                <div class="makro-itibar-info">
+                  <div class="makro-itibar-name">Aile</div>
+                  <div class="makro-itibar-range">300+ puan</div>
+                  <div class="makro-itibar-perks">En iyi işler · Haraç %0 · Komisyon %10 · MAKRO konvoyu (%40 bonus)</div>
+                </div>
+              </div>
+            </div>
+            <div class="makro-itibar-note">
+              <strong>Nasıl artar:</strong> MAKRO işi yapınca +5 puan/saat (aktif iş sırasında). <strong>Nasıl azalır:</strong> MAKRO dışı iş yapınca -3 puan/saat, iş reddedince -10 puan, her 24 saat -2 puan (zaman aşımı).
+            </div>
+          </div>
+
+          <h3 class="subhead">⚖️ Risk / Ödül Tablosu</h3>
+          <div class="makro-risk-wrap">
+            <table class="makro-risk-table">
+              <thead>
+                <tr>
+                  <th>Rota Türü</th>
+                  <th>Ödeme</th>
+                  <th>Polis Riski</th>
+                  <th>Haraç Riski</th>
+                  <th>Süre</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>🏢 Batı (Normal)</td>
+                  <td>1.0x</td>
+                  <td>%5</td>
+                  <td>%0</td>
+                  <td>1.0x</td>
+                </tr>
+                <tr class="makro-risk-highlight">
+                  <td>🔫 Doğu (MAKRO)</td>
+                  <td class="highlight">1.4x</td>
+                  <td class="highlight">%25-35</td>
+                  <td>%0</td>
+                  <td>1.0x</td>
+                </tr>
+                <tr class="makro-risk-highlight">
+                  <td>🔫 Doğu (MAKRO Konvoy)</td>
+                  <td class="highlight">1.4x + %15/üye</td>
+                  <td class="highlight-gold">%0 (Korumalı)</td>
+                  <td>%0</td>
+                  <td>1.35x</td>
+                </tr>
+                <tr>
+                  <td>🔫 Doğu (MAKRO Dışı)</td>
+                  <td>1.2x</td>
+                  <td>%15</td>
+                  <td class="highlight">%25-40</td>
+                  <td>1.0x</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="height:12px"></div>
+          <div class="note-box">
+            <strong>Komutlar:</strong> ${cmd('!makroisler')} · ${cmd('!makroisal <no> <kamyon>')} · ${cmd('!makroanlasma')} · ${cmd('!makroyakınlık')} · ${cmd('!makroharaç')} · ${cmd('!makrohat')} · ${cmd('!makroaile')}
           </div>
         </section>
 
