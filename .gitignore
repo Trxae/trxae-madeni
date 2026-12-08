@@ -1,0 +1,24 @@
+# Yerel bot verisi ve ayarlar
+ayarlar.local.js
+kayit/
+node_modules/
+*.log
+.cloud-attachments/
+
+# Kaynak kodu ve arac dosyalar (yerel kalir, yayinlanmaz)
+bot/
+veri/
+overlay/
+*.js
+*.bat
+*.md
+*.html
+package.json
+package-lock.json
+index.html
+
+# Sadece site yayini
+!docs/
+!docs/**
+!.nojekyll
+!.gitignore
