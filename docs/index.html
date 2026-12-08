@@ -198,7 +198,7 @@ code.cmd-copy:hover .copy-mark {
   align-items: center;
   justify-content: flex-start;
   gap: 2px;
-  overflow-x: auto;
+  overflow: visible;
   scrollbar-width: none;
   padding: 6px 0 8px;
   min-width: 0;
@@ -1956,6 +1956,7 @@ footer {
 }
 .nav-drop-menu a:hover, .nav-drop-menu a:focus-visible { background: rgba(255,255,255,0.06); color: var(--fg); }
 .nav-drop-menu a.active { background: var(--gold-dim); color: var(--gold); }
+.nav-drop-menu a.selected { background: rgba(255,255,255,0.08); color: var(--fg); box-shadow: inset 0 0 0 1px var(--gold); }
 .nav-drop-btn.active { background: var(--gold-dim); color: var(--gold); }
 
 .nav-hamburger {
@@ -5613,19 +5614,61 @@ footer {
     }
     document.querySelectorAll('.nav-dropdown').forEach((dd) => {
       const btn = dd.querySelector('.nav-drop-btn');
-      if (!btn) return;
+      const menu = dd.querySelector('.nav-drop-menu');
+      if (!btn || !menu) return;
+      const items = () => Array.from(menu.querySelectorAll('a'));
+      dd._sel = 0;
+      function setSelected(i) {
+        const list = items();
+        if (!list.length) return;
+        dd._sel = ((i % list.length) + list.length) % list.length;
+        list.forEach((a, idx) => a.classList.toggle('selected', idx === dd._sel));
+        try { list[dd._sel].scrollIntoView({ block: 'nearest' }); } catch (e) {}
+      }
+      dd._setSelected = setSelected;
+      dd._items = items;
+      // Hover da secimi takip etsin
+      items().forEach((a, idx) => {
+        a.addEventListener('mouseenter', () => { if (dd.classList.contains('open')) setSelected(idx); });
+      });
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         const acik = dd.classList.contains('open');
-        // Diger acik dropdown'lari kapat
         document.querySelectorAll('.nav-dropdown.open').forEach((other) => {
           if (other === dd) return;
           other.classList.remove('open');
           const ob = other.querySelector('.nav-drop-btn');
           if (ob) ob.setAttribute('aria-expanded', 'false');
         });
-        dd.classList.toggle('open', !acik);
-        btn.setAttribute('aria-expanded', String(!acik));
+        if (acik) {
+          // Acikken butona tiklamak secili ogeye gider
+          const list = items();
+          if (list.length && list[dd._sel]) list[dd._sel].click();
+          else { dd.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+          return;
+        }
+        dd.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        const list = items();
+        const activeIdx = list.findIndex((a) => a.classList.contains('active'));
+        setSelected(activeIdx >= 0 ? activeIdx : 0);
+      });
+      // Scroll wheel ile secim
+      const wheelHandler = (e) => {
+        if (!dd.classList.contains('open')) return;
+        e.preventDefault();
+        const delta = e.deltaY > 0 ? 1 : -1;
+        setSelected((dd._sel || 0) + delta);
+      };
+      menu.addEventListener('wheel', wheelHandler, { passive: false });
+      btn.addEventListener('wheel', wheelHandler, { passive: false });
+      // Menu bos alanina tiklamak secili ogeye gider
+      menu.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const list = items();
+        if (list.length && list[dd._sel]) list[dd._sel].click();
       });
     });
     if (navLinksEl) {
