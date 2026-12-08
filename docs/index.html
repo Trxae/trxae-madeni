@@ -5123,7 +5123,6 @@ footer {
         const svg = mapEl.querySelector('svg');
         if (svg) {
           svg.setAttribute('width', '100%');
-          svg.setAttribute('height', 'auto');
           svg.classList.add('tr-map-svg');
         }
         let selected = null;
@@ -5617,15 +5616,31 @@ footer {
       if (!btn) return;
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const acik = dd.classList.toggle('open');
-        btn.setAttribute('aria-expanded', String(acik));
+        const acik = dd.classList.contains('open');
+        // Diger acik dropdown'lari kapat
+        document.querySelectorAll('.nav-dropdown.open').forEach((other) => {
+          if (other === dd) return;
+          other.classList.remove('open');
+          const ob = other.querySelector('.nav-drop-btn');
+          if (ob) ob.setAttribute('aria-expanded', 'false');
+        });
+        dd.classList.toggle('open', !acik);
+        btn.setAttribute('aria-expanded', String(!acik));
       });
     });
     if (navLinksEl) {
       navLinksEl.addEventListener('click', (e) => {
-        if (e.target.closest('a') && navLinksEl.classList.contains('open')) {
-          navLinksEl.classList.remove('open');
-          if (hamburger) { hamburger.setAttribute('aria-expanded', 'false'); hamburger.textContent = '☰'; }
+        if (e.target.closest('a')) {
+          // Dropdown'u kapat (masaustu + mobil)
+          document.querySelectorAll('.nav-dropdown.open').forEach((dd) => {
+            dd.classList.remove('open');
+            const b = dd.querySelector('.nav-drop-btn');
+            if (b) b.setAttribute('aria-expanded', 'false');
+          });
+          if (navLinksEl.classList.contains('open')) {
+            navLinksEl.classList.remove('open');
+            if (hamburger) { hamburger.setAttribute('aria-expanded', 'false'); hamburger.textContent = '☰'; }
+          }
         }
       });
     }
