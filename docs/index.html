@@ -5657,11 +5657,12 @@ footer {
       const wheelHandler = (e) => {
         if (!dd.classList.contains('open')) return;
         e.preventDefault();
+        e.stopPropagation();
         const delta = e.deltaY > 0 ? 1 : -1;
         setSelected((dd._sel || 0) + delta);
       };
-      menu.addEventListener('wheel', wheelHandler, { passive: false });
-      btn.addEventListener('wheel', wheelHandler, { passive: false });
+      menu.addEventListener('wheel', wheelHandler, { passive: false, capture: true });
+      btn.addEventListener('wheel', wheelHandler, { passive: false, capture: true });
       // Menu bos alanina tiklamak secili ogeye gider
       menu.addEventListener('click', (e) => {
         if (e.target.closest('a')) return;
@@ -5670,7 +5671,31 @@ footer {
         const list = items();
         if (list.length && list[dd._sel]) list[dd._sel].click();
       });
+        });
+
+    // Dropdown acikken sayfa scroll'unu engelle; tekerlek secimi degistirir
+    // Dropdown acikken sayfa scroll'unu kilitle (body overflow hidden) — tekerlek sadece secim icin
+    const dropdownLockObserver = new MutationObserver(() => {
+      const anyOpen = !!document.querySelector('.nav-dropdown.open');
+      document.documentElement.style.overflow = anyOpen ? 'hidden' : '';
+      document.body.style.overflow = anyOpen ? 'hidden' : '';
     });
+    document.querySelectorAll('.nav-dropdown').forEach((dd) => dropdownLockObserver.observe(dd, { attributes: true, attributeFilter: ['class'] }));
+
+    // Dropdown acikken sayfa scroll'unu her durumda engelle; tekerlek secimi degistirir
+    document.addEventListener('wheel', (e) => {
+      const openDd = document.querySelector('.nav-dropdown.open');
+      if (!openDd) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const menu = openDd.querySelector('.nav-drop-menu');
+      const btn = openDd.querySelector('.nav-drop-btn');
+      const over = (menu && menu.contains(e.target)) || (btn && btn.contains(e.target)) || (openDd.contains(e.target));
+      if (!over) return;
+      const delta = e.deltaY > 0 ? 1 : -1;
+      if (typeof openDd._setSelected === 'function') openDd._setSelected((openDd._sel || 0) + delta);
+    }, { passive: false, capture: true });
+
     if (navLinksEl) {
       navLinksEl.addEventListener('click', (e) => {
         if (e.target.closest('a')) {
