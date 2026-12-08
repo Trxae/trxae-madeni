@@ -1584,9 +1584,16 @@ footer {
 .tr-panel .tr-empty { color: var(--muted); font-size: 13px; }
 @media (max-width: 720px) { .tr-map-wrap { grid-template-columns: 1fr; } }
 
-/* Beyaz arkaplanli gorselleri koyu kartla harmanla (arkaplan silme yok) */
+/* Beyaz arkaplanli gorseller: beyaz yumusak bir zemin uzerinde goster (kesme yok) */
+.asset-card-img {
+  background: #f3f4f6;
+  border-radius: 10px;
+  padding: 6px;
+}
 .asset-card-img img {
-  mix-blend-mode: multiply;
+  mix-blend-mode: normal;
+  filter: none;
+  border-radius: 6px;
 }
 
 </style>
