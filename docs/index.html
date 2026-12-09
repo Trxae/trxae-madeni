@@ -2844,8 +2844,11 @@ footer {
     maasEnCok: 2e6,
     maasVarsayilan: { kucuk: 60e3, orta: 120e3, buyuk: 200e3 },
     pasifGelirDakika: 50,
-    yakitFiyat: 35, // TL/km
-    tamirFiyat: 800, // TL / motor sağlık puanı
+    yakitFiyat: 35, // TL/km (seyahat)
+    yakitOrani: 0.15, // iş yakıtı: brüt ödülün payı
+    isSureCarpani: 0.5, // mesafe süresi katsayısı (yayın dakikası)
+    maxIsSuresiDk: 720, // güvenlik üst sınırı
+    tamirFiyat: 25000, // TL / motor sağlık puanı
     arizaEsigi: 45,
     arizaSans: 0.22,
     yolCarpani: 1.35,
@@ -2881,9 +2884,9 @@ footer {
       dogu: { ad: 'Doğu', garajCarpani: 0.35, isTuru: 'kacak', risk: 0.20 },
     },
     garajSeviyeleri: [
-      { no: 1, id: 'kucuk', ad: 'Küçük Garaj', emoji: '🏠', gorsel: 'garaj-kucuk.webp', kamyonKapasite: 3,  fiyatCarpani: 1.0 },
-      { no: 2, id: 'orta',  ad: 'Orta Garaj',  emoji: '🏠', gorsel: 'garaj-orta.webp', kamyonKapasite: 5,  fiyatCarpani: 3.0 },
-      { no: 3, id: 'buyuk', ad: 'Büyük Garaj', emoji: '🏰', gorsel: 'garaj-buyuk.webp', kamyonKapasite: 10, fiyatCarpani: 8.0 },
+      { no: 1, id: 'kucuk', ad: 'Küçük Garaj', emoji: '🏠', gorsel: 'garaj-kucuk.webp', kamyonKapasite: 3,  soforLimit: 3,  fiyatCarpani: 1.0 },
+      { no: 2, id: 'orta',  ad: 'Orta Garaj',  emoji: '🏠', gorsel: 'garaj-orta.webp', kamyonKapasite: 5,  soforLimit: 5,  fiyatCarpani: 3.0 },
+      { no: 3, id: 'buyuk', ad: 'Büyük Garaj', emoji: '🏰', gorsel: 'garaj-buyuk.webp', kamyonKapasite: 10, soforLimit: 12, fiyatCarpani: 8.0 },
     ],
     kamyonlar: [
       { no: 1, id: 'scania', ad: 'Scania R', emoji: '🚛', gorsel: 'tir-scania.webp', fiyat: 2.2e+07, kapasite: 45, hiz: 68, yakit: 0.45, motorSagligi: 100 },
@@ -3942,16 +3945,16 @@ footer {
             <div class="card card-soft">
               <h3>Tır Ekonomisi &amp; Kurallar</h3>
               <ul class="meta-list">
-                <li><span>Yakıt</span><span class="val">${V.TIR.yakitFiyat} TL / km</span></li>
+                <li><span>Yakıt</span><span class="val">iş brütünün %${Math.round(V.TIR.yakitOrani * 100)}'i (çekiciye göre) · seyahat ${V.TIR.yakitFiyat} TL / km</span></li>
                 <li><span>Tamir</span><span class="val">${V.TIR.tamirFiyat} TL / sağlık puanı</span></li>
                 <li><span>Arıza eşiği</span><span class="val">%${V.TIR.arizaEsigi} motor sağlığı</span></li>
                 <li><span>Yol çarpanı</span><span class="val">×${V.TIR.yolCarpani}</span></li>
                 <li><span>Kaçak cezası</span><span class="val">%${Math.round(V.TIR.kacakCeza * 100)} değer + %${Math.round(V.TIR.kacakElKonmaSans * 100)} el koyma</span></li>
                 <li><span>Deneyim</span><span class="val">${V.TIR.deneyim.xpIsBasina} XP / km · ${V.TIR.deneyim.maxSeviye} seviye</span></li>
                 <li><span>Konvoy</span><span class="val">${V.TIR.konvoy.minUye}-${V.TIR.konvoy.maxUye} üye · +%${Math.round(V.TIR.konvoy.bonusCarpani * 100)}/üye</span></li>
-                <li><span>Şoför payı</span><span class="val">%${Math.round(V.TIR.soforPay * 100)} iş gelirinden</span></li>
+                <li><span>Şoför payı</span><span class="val">%${Math.round(V.TIR.soforPay * 100)} pasif gelirden</span></li>
                 <li><span>Satış iadesi</span><span class="val">%${Math.round(V.TIR.satisIadeOran * 100)}</span></li>
-                <li><span>Pasif gelir</span><span class="val">her ${V.TIR.pasifGelirDakika} yay. dk</span></li>
+                <li><span>Pasif gelir</span><span class="val">şoförlü çekici başına ${V.TIR.pasifGelirDakika} TL / yay. dk</span></li>
               </ul>
             </div>
             <div class="card card-soft">
@@ -3972,13 +3975,13 @@ footer {
           </div>
           <div style="height:12px"></div>
           <div class="note-box">
-            <strong>Komutlar:</strong> ${cmd('!garajal <il>')} · ${cmd('!garaj')} · ${cmd('!garajsat')} · ${cmd('!garajyukselt')} · ${cmd('!kamyonal <no>')} · ${cmd('!kamyonsat <slot>')} · ${cmd('!dorseal <no>')} · ${cmd('!dorsever <slot> <kamyon|@kişi>')} · ${cmd('!isler')} · ${cmd('!isal <teklif> <kamyon>')} · ${cmd('!isbitir <kamyon>')} · ${cmd('!tamir <slot>')} · ${cmd('!mesafe <il>')} · ${cmd('!git <il>')} · ${cmd('!deneyim')} · ${cmd('!konvoyolustur')} · ${cmd('!konvoydavet @kişi')}
+            <strong>Komutlar:</strong> ${cmd('!garajal <il>')} · ${cmd('!garaj')} · ${cmd('!garajsat')} · ${cmd('!garajyukselt')} · ${cmd('!kamyonal <no>')} · ${cmd('!kamyonsat <slot>')} · ${cmd('!dorseal <no>')} · ${cmd('!dorsever <slot> <kamyon|@kişi>')} · ${cmd('!dorsegeri')} · ${cmd('!soforal @kişi')} · ${cmd('!soforver <slot> @kişi')} · ${cmd('!tirmaas <miktar>')} · ${cmd('!tirgelir')} · ${cmd('!isler')} · ${cmd('!isal <teklif> <kamyon>')} · ${cmd('!isbitir <kamyon>')} · ${cmd('!tamir <slot>')} · ${cmd('!mesafe <il>')} · ${cmd('!git <il>')} · ${cmd('!deneyim')} · ${cmd('!konvoyolustur')} · ${cmd('!konvoydavet @kişi')}
           </div>
           <div class="note-box">
             <strong>MAKRO Komutları:</strong> ${cmd('!makroisler')} · ${cmd('!makroisal <no> <kamyon>')} · ${cmd('!makroanlasma')} · ${cmd('!makroyakınlık')} · ${cmd('!makroharaç')} · ${cmd('!makrohat')} · ${cmd('!makroaile')}
           </div>
           <div class="note-box">
-            <strong>Not:</strong> Batı illeri pahalı (resmi işler), doğu illeri ucuz (kaçak riski). Mesafe haversine ×1.35 yol çarpanı. İş tamamlanınca garaj hedef ilde kalır (ışınlanma yok); ${cmd('!git <il>')} ile seyahat. Kendi dorseun bonus verir; dorsesiz işler işveren dorseuyla yapılır, bonus yok. MAKRO işleri %30-50 daha fazla öder ama polis riski taşır; konvoy halinde polis dokunamaz (%35 daha uzun sürer). MAKRO dışı doğu işleri haraç riski taşır. Her ${V.TIR.pasifGelirDakika} yay. dk garaj başına pasif gelir ödenir; ${V.TIR.maasEnCok} TL'ye kadar şoför maaşı atanabilir.
+            <strong>Not:</strong> Batı illeri pahalı (resmi işler), doğu illeri ucuz (kaçak riski). Mesafe haversine ×1.35 yol çarpanı. İş tamamlanınca garaj hedef ilde kalır (ışınlanma yok); ${cmd('!git <il>')} ile seyahat. Kendi dorseun bonus verir; dorsesiz işler işveren dorseuyla yapılır, bonus yok. MAKRO işleri %30-50 daha fazla öder ama polis riski taşır; konvoy halinde polis dokunamaz (%35 daha uzun sürer). MAKRO dışı doğu işleri haraç riski taşır. Şoför atanmış ve boşta olan her çekici ${V.TIR.pasifGelirDakika} TL/yay. dk pasif gelir üretir (çekici kapasitesiyle çarpılır); ${V.TIR.maasEnCok} TL'ye kadar şoför maaşı atanabilir.
           </div>
 
         </section>

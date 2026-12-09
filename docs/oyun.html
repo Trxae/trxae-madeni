@@ -993,8 +993,11 @@
     maasEnCok: 2e6,
     maasVarsayilan: { kucuk: 60e3, orta: 120e3, buyuk: 200e3 },
     pasifGelirDakika: 50,
-    yakitFiyat: 35, // TL/km
-    tamirFiyat: 800, // TL / motor sağlık puanı
+    yakitFiyat: 35, // TL/km (seyahat)
+    yakitOrani: 0.15, // iş yakıtı: brüt ödülün payı
+    isSureCarpani: 0.5, // mesafe süresi katsayısı (yayın dakikası)
+    maxIsSuresiDk: 720, // güvenlik üst sınırı
+    tamirFiyat: 25000, // TL / motor sağlık puanı
     arizaEsigi: 45,
     arizaSans: 0.22,
     yolCarpani: 1.35,
@@ -1030,9 +1033,9 @@
       dogu: { ad: 'Doğu', garajCarpani: 0.35, isTuru: 'kacak', risk: 0.20 },
     },
     garajSeviyeleri: [
-      { no: 1, id: 'kucuk', ad: 'Küçük Garaj', emoji: '🏠', gorsel: 'garaj-kucuk.webp', kamyonKapasite: 3,  fiyatCarpani: 1.0 },
-      { no: 2, id: 'orta',  ad: 'Orta Garaj',  emoji: '🏠', gorsel: 'garaj-orta.webp', kamyonKapasite: 5,  fiyatCarpani: 3.0 },
-      { no: 3, id: 'buyuk', ad: 'Büyük Garaj', emoji: '🏰', gorsel: 'garaj-buyuk.webp', kamyonKapasite: 10, fiyatCarpani: 8.0 },
+      { no: 1, id: 'kucuk', ad: 'Küçük Garaj', emoji: '🏠', gorsel: 'garaj-kucuk.webp', kamyonKapasite: 3,  soforLimit: 3,  fiyatCarpani: 1.0 },
+      { no: 2, id: 'orta',  ad: 'Orta Garaj',  emoji: '🏠', gorsel: 'garaj-orta.webp', kamyonKapasite: 5,  soforLimit: 5,  fiyatCarpani: 3.0 },
+      { no: 3, id: 'buyuk', ad: 'Büyük Garaj', emoji: '🏰', gorsel: 'garaj-buyuk.webp', kamyonKapasite: 10, soforLimit: 12, fiyatCarpani: 8.0 },
     ],
     kamyonlar: [
       { no: 1, id: 'scania', ad: 'Scania R', emoji: '🚛', gorsel: 'tir-scania.webp', fiyat: 2.2e+07, kapasite: 45, hiz: 68, yakit: 0.45, motorSagligi: 100 },
