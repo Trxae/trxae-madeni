@@ -995,6 +995,11 @@
     npcSofor: { ucret: 250e3, isimler: ['Ahmet', 'Mehmet', 'Ayşe', 'Emre', 'Zeynep', 'Hasan'] },
     pasifGelirDakika: 100,
     seyahatYakitTl100km: 25000, // seyahat yakıtı: 100 km'de TL (çekici yoksa)
+    // Şehir yakıtı: gerçek motorin farkı en ucuz İstanbul / en pahalı Hakkâri arasında ~%3; oyunda görünür olsun diye ~4 kat büyütüldü. Taban fiyat (25000 ve çekici yakıtları) aynı kalır, yalnız il çarpanı uygulanır.
+    yakitBolgeCarpani: { bati: 0.98, orta: 1.0, dogu: 1.06 },
+    yakitSehirCarpanlari: { istanbul: 0.92, kocaeli: 0.93, sakarya: 0.94, yalova: 0.94, duzce: 0.94, bilecik: 0.94, bolu: 0.95, ankara: 0.95, bursa: 0.95, eskisehir: 0.96, izmir: 0.96, manisa: 0.97, balikesir: 0.97, aydin: 0.97, denizli: 0.97, konya: 0.98, kayseri: 0.99, samsun: 0.98, trabzon: 1.02, rize: 1.02, ordu: 1.01, giresun: 1.02, artvin: 1.03, gumushane: 1.03, bayburt: 1.04, erzincan: 1.04, malatya: 1.03, tunceli: 1.06, erzurum: 1.05, kars: 1.07, igdir: 1.10, hakkari: 1.10, sirnak: 1.09, van: 1.08, bitlis: 1.08, bingol: 1.08, agri: 1.08, mus: 1.07, siirt: 1.07, batman: 1.07, mardin: 1.07, diyarbakir: 1.07, elazig: 1.07, sanliurfa: 1.03, gaziantep: 1.02, adana: 1.01, mersin: 1.01, hatay: 1.02, antalya: 1.04, mugla: 1.03 },
+    asiriYukMaxCarpan: 3, // aşırı yükte süre en fazla bu kadar uzar
+    yipranmaKmBasina: 0.01, // her 100 km ≈ 1 motor sağlığı puanı yıpranma
     npcPay: 0.30, // NPC şoförün kazandığı brütün kendi payı
     npcIsAralikDk: 20, // NPC şoför boştayken kaç yayın dakikasında iş arar
     isSureCarpani: 0.5, // mesafe süresi katsayısı (yayın dakikası)
@@ -1039,33 +1044,33 @@
       { no: 3, id: 'buyuk', ad: 'Büyük Garaj', emoji: '🏰', gorsel: 'garaj-buyuk.webp', kamyonKapasite: 10, fiyatCarpani: 8.0 },
     ],
     kamyonlar: [
-      { no: 1, id: 'scania', ad: 'Scania R', emoji: '🚛', gorsel: 'tir-scania.webp', fiyat: 5.5e6, kapasite: 45, hiz: 68, yakitTl100km: 26000, motorSagligi: 100 },
-      { no: 2, id: 'volvo', ad: 'Volvo FH', emoji: '🚛', gorsel: 'tir-volvo.webp', fiyat: 6.0e6, kapasite: 48, hiz: 66, yakitTl100km: 27500, motorSagligi: 100 },
-      { no: 3, id: 'man', ad: 'MAN TGX', emoji: '🚛', gorsel: 'tir-man.webp', fiyat: 5.0e6, kapasite: 42, hiz: 70, yakitTl100km: 24500, motorSagligi: 100 },
-      { no: 4, id: 'daf', ad: 'DAF XF', emoji: '🚛', gorsel: 'tir-daf.webp', fiyat: 4.8e6, kapasite: 40, hiz: 72, yakitTl100km: 23500, motorSagligi: 100 },
-      { no: 5, id: 'mercedes', ad: 'Mercedes Actros', emoji: '🚛', gorsel: 'tir-mercedes.webp', fiyat: 5.8e6, kapasite: 46, hiz: 67, yakitTl100km: 26500, motorSagligi: 100 },
-      { no: 6, id: 'renault', ad: 'Renault T', emoji: '🚛', gorsel: 'tir-renault.webp', fiyat: 4.3e6, kapasite: 38, hiz: 74, yakitTl100km: 22500, motorSagligi: 100 },
-      { no: 7, id: 'scania_s', ad: 'Scania S', emoji: '🚛', gorsel: 'tir-scania-s.webp', fiyat: 6.5e6, kapasite: 50, hiz: 66, yakitTl100km: 28500, motorSagligi: 100 },
-      { no: 8, id: 'volvo_vnl', ad: 'Volvo VNL', emoji: '🚛', gorsel: 'tir-volvo-vnl.webp', fiyat: 6.8e6, kapasite: 52, hiz: 64, yakitTl100km: 29500, motorSagligi: 100 },
-      { no: 9, id: 'iveco', ad: 'Iveco Stralis', emoji: '🚛', gorsel: 'tir-iveco.webp', fiyat: 4.5e6, kapasite: 40, hiz: 70, yakitTl100km: 23000, motorSagligi: 100 },
-      { no: 10, id: 'kenworth', ad: 'Kenworth W900', emoji: '🚛', gorsel: 'tir-kenworth.webp', fiyat: 7.0e6, kapasite: 55, hiz: 62, yakitTl100km: 32000, motorSagligi: 100 },
+      { no: 1, id: 'scania', ad: 'Scania R', emoji: '🚛', gorsel: 'tir-scania.webp', fiyat: 5.5e6, kapasite: 45, hiz: 68, yakitTl100km: 26000, motorSagligi: 100, maxAgirlik: 22, maxHacim: 70 },
+      { no: 2, id: 'volvo', ad: 'Volvo FH', emoji: '🚛', gorsel: 'tir-volvo.webp', fiyat: 6.0e6, kapasite: 48, hiz: 66, yakitTl100km: 27500, motorSagligi: 100, maxAgirlik: 24, maxHacim: 75 },
+      { no: 3, id: 'man', ad: 'MAN TGX', emoji: '🚛', gorsel: 'tir-man.webp', fiyat: 5.0e6, kapasite: 42, hiz: 70, yakitTl100km: 24500, motorSagligi: 100, maxAgirlik: 20, maxHacim: 65 },
+      { no: 4, id: 'daf', ad: 'DAF XF', emoji: '🚛', gorsel: 'tir-daf.webp', fiyat: 4.8e6, kapasite: 40, hiz: 72, yakitTl100km: 23500, motorSagligi: 100, maxAgirlik: 18, maxHacim: 60 },
+      { no: 5, id: 'mercedes', ad: 'Mercedes Actros', emoji: '🚛', gorsel: 'tir-mercedes.webp', fiyat: 5.8e6, kapasite: 46, hiz: 67, yakitTl100km: 26500, motorSagligi: 100, maxAgirlik: 22, maxHacim: 72 },
+      { no: 6, id: 'renault', ad: 'Renault T', emoji: '🚛', gorsel: 'tir-renault.webp', fiyat: 4.3e6, kapasite: 38, hiz: 74, yakitTl100km: 22500, motorSagligi: 100, maxAgirlik: 16, maxHacim: 55 },
+      { no: 7, id: 'scania_s', ad: 'Scania S', emoji: '🚛', gorsel: 'tir-scania-s.webp', fiyat: 6.5e6, kapasite: 50, hiz: 66, yakitTl100km: 28500, motorSagligi: 100, maxAgirlik: 25, maxHacim: 80 },
+      { no: 8, id: 'volvo_vnl', ad: 'Volvo VNL', emoji: '🚛', gorsel: 'tir-volvo-vnl.webp', fiyat: 6.8e6, kapasite: 52, hiz: 64, yakitTl100km: 29500, motorSagligi: 100, maxAgirlik: 26, maxHacim: 82 },
+      { no: 9, id: 'iveco', ad: 'Iveco Stralis', emoji: '🚛', gorsel: 'tir-iveco.webp', fiyat: 4.5e6, kapasite: 40, hiz: 70, yakitTl100km: 23000, motorSagligi: 100, maxAgirlik: 18, maxHacim: 62 },
+      { no: 10, id: 'kenworth', ad: 'Kenworth W900', emoji: '🚛', gorsel: 'tir-kenworth.webp', fiyat: 7.0e6, kapasite: 55, hiz: 62, yakitTl100km: 32000, motorSagligi: 100, maxAgirlik: 28, maxHacim: 88 },
     ],
     dorseler: [
-      { no: 1, id: 'tenteli', ad: 'Tenteli Perdeli', emoji: '📦', gorsel: 'dorse-tenteli.webp', fiyat: 1.0e6, bonus: 0.2, cargo: ['genel', 'gida', 'insaat', 'degerli', 'kacak'] },
-      { no: 2, id: 'frigo', ad: 'Frigo (Soğutuculu)', emoji: '🧊', gorsel: 'dorse-frigo.webp', fiyat: 2.0e6, bonus: 0.35, cargo: ['gida'] },
-      { no: 3, id: 'duz', ad: 'Düz (Flatbed)', emoji: '🪵', gorsel: 'dorse-duz.webp', fiyat: 0.8e6, bonus: 0.15, cargo: ['insaat', 'genel'] },
-      { no: 4, id: 'tanker', ad: 'Tanker', emoji: '🛢️', gorsel: 'dorse-tanker.webp', fiyat: 2.5e6, bonus: 0.4, cargo: ['tehlikeli'] },
-      { no: 5, id: 'lowboy', ad: 'Lowboy (Ağır Yük)', emoji: '🏗️', gorsel: 'dorse-lowboy.webp', fiyat: 3.0e6, bonus: 0.5, cargo: ['insaat', 'tehlikeli'] },
-      { no: 6, id: 'konteyner', ad: 'Konteyner', emoji: '📦', gorsel: 'dorse-konteyner.webp', fiyat: 1.5e6, bonus: 0.25, cargo: ['genel', 'degerli', 'kacak'] },
-      { no: 7, id: 'silobas', ad: 'Silobas', emoji: '🌾', gorsel: 'dorse-silobas.webp', fiyat: 2.0e6, bonus: 0.3, cargo: ['insaat'] },
+      { no: 1, id: 'tenteli', ad: 'Tenteli Perdeli', emoji: '📦', gorsel: 'dorse-tenteli.webp', fiyat: 1.0e6, bonus: 0.2, maxAgirlik: 22, maxHacim: 85, cargo: ['genel', 'gida', 'insaat', 'degerli', 'kacak'] },
+      { no: 2, id: 'frigo', ad: 'Frigo (Soğutuculu)', emoji: '🧊', gorsel: 'dorse-frigo.webp', fiyat: 2.0e6, bonus: 0.35, maxAgirlik: 18, maxHacim: 75, cargo: ['gida'] },
+      { no: 3, id: 'duz', ad: 'Düz (Flatbed)', emoji: '🪵', gorsel: 'dorse-duz.webp', fiyat: 0.8e6, bonus: 0.15, maxAgirlik: 20, maxHacim: 70, cargo: ['insaat', 'genel'] },
+      { no: 4, id: 'tanker', ad: 'Tanker', emoji: '🛢️', gorsel: 'dorse-tanker.webp', fiyat: 2.5e6, bonus: 0.4, maxAgirlik: 26, maxHacim: 65, cargo: ['tehlikeli'] },
+      { no: 5, id: 'lowboy', ad: 'Lowboy (Ağır Yük)', emoji: '🏗️', gorsel: 'dorse-lowboy.webp', fiyat: 3.0e6, bonus: 0.5, maxAgirlik: 30, maxHacim: 55, cargo: ['insaat', 'tehlikeli'] },
+      { no: 6, id: 'konteyner', ad: 'Konteyner', emoji: '📦', gorsel: 'dorse-konteyner.webp', fiyat: 1.5e6, bonus: 0.25, maxAgirlik: 24, maxHacim: 80, cargo: ['genel', 'degerli', 'kacak'] },
+      { no: 7, id: 'silobas', ad: 'Silobas', emoji: '🌾', gorsel: 'dorse-silobas.webp', fiyat: 2.0e6, bonus: 0.3, maxAgirlik: 22, maxHacim: 60, cargo: ['insaat'] },
     ],
     yukler: [
-      { no: 1, id: 'genel', ad: 'Genel Yük', emoji: '📦', tabanFiyat: 20, sureDk: 30, risk: 0.0 },
-      { no: 2, id: 'gida', ad: 'Gıda', emoji: '🍎', tabanFiyat: 22, sureDk: 20, risk: 0.02 },
-      { no: 3, id: 'insaat', ad: 'İnşaat Malzemesi', emoji: '🧱', tabanFiyat: 26, sureDk: 45, risk: 0.0 },
-      { no: 4, id: 'tehlikeli', ad: 'Tehlikeli Madde', emoji: '⚠️', tabanFiyat: 32, sureDk: 60, risk: 0.15 },
-      { no: 5, id: 'degerli', ad: 'Değerli Eşya', emoji: '💎', tabanFiyat: 40, sureDk: 90, risk: 0.1 },
-      { no: 6, id: 'kacak', ad: 'Kaçak Mal', emoji: '📦', tabanFiyat: 55, sureDk: 120, risk: 0.35, sadeceDogu: true },
+      { no: 1, id: 'genel', ad: 'Genel Yük', emoji: '📦', tabanFiyat: 20, sureDk: 30, risk: 0.0, agirlik: 12, hacim: 40 },
+      { no: 2, id: 'gida', ad: 'Gıda', emoji: '🍎', tabanFiyat: 22, sureDk: 20, risk: 0.02, agirlik: 10, hacim: 55 },
+      { no: 3, id: 'insaat', ad: 'İnşaat Malzemesi', emoji: '🧱', tabanFiyat: 26, sureDk: 45, risk: 0.0, agirlik: 24, hacim: 30 },
+      { no: 4, id: 'tehlikeli', ad: 'Tehlikeli Madde', emoji: '⚠️', tabanFiyat: 32, sureDk: 60, risk: 0.15, agirlik: 20, hacim: 35 },
+      { no: 5, id: 'degerli', ad: 'Değerli Eşya', emoji: '💎', tabanFiyat: 40, sureDk: 90, risk: 0.1, agirlik: 6, hacim: 18 },
+      { no: 6, id: 'kacak', ad: 'Kaçak Mal', emoji: '📦', tabanFiyat: 55, sureDk: 120, risk: 0.35, sadeceDogu: true, agirlik: 15, hacim: 45 },
     ],
     iller: [
       { no: 1, id: 'adana', ad: 'Adana', bolge: 'bati', lat: 37.0, lon: 35.3 },
