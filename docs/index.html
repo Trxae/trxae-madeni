@@ -1925,6 +1925,17 @@ footer {
 .tr-oyuncular { margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08); }
 .tr-oyuncular strong { display: block; font-size: 12px; color: var(--gold); margin-bottom: 4px; }
 .tr-oyuncu { font-size: 12px; color: var(--mut); padding: 2px 0; }
+.tr-oyuncu::before { content: '●'; color: #22c55e; font-size: 9px; margin-right: 5px; vertical-align: middle; }
+.tr-oyuncu-rota { font-size: 11px; color: #fbbf24; padding-left: 14px; }
+.tr-oyuncu-konvoy { font-size: 11px; color: #60a5fa; padding-left: 14px; }
+.tr-avatar { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-right: 5px; border: 1px solid rgba(255,255,255,0.25); }
+.tr-panel .tr-oyuncu { display: flex; align-items: center; gap: 2px; }
+.tr-panel .tr-oyuncu .tr-oyuncu-ad { flex: 0 1 auto; }
+.tr-live-legend { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 11px; color: var(--muted); }
+.tr-live-legend .tr-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.tr-live-legend .tr-dot-dur { background: #22c55e; }
+.tr-live-legend .tr-dot-yol { background: #f59e0b; margin-left: 10px; }
+.tr-live-legend .tr-dot-konvoy { background: #3b82f6; margin-left: 10px; }
 
 @media (max-width: 720px) { .tr-map-wrap { grid-template-columns: 1fr; } }
 
@@ -2845,8 +2856,9 @@ footer {
     maasVarsayilan: { kucuk: 60e3, orta: 120e3, buyuk: 200e3 },
     npcSofor: { ucret: 250e3, isimler: ['Ahmet', 'Mehmet', 'Ayşe', 'Emre', 'Zeynep', 'Hasan'] },
     pasifGelirDakika: 100,
-    yakitFiyat: 35, // TL/km (seyahat)
-    yakitOrani: 0.15, // iş yakıtı: brüt ödülün payı
+    seyahatYakitTl100km: 25000, // seyahat yakıtı: 100 km'de TL (çekici yoksa)
+    npcPay: 0.30, // NPC şoförün kazandığı brütün kendi payı
+    npcIsAralikDk: 20, // NPC şoför boştayken kaç yayın dakikasında iş arar
     isSureCarpani: 0.5, // mesafe süresi katsayısı (yayın dakikası)
     tamirFiyat: 6000, // TL / motor sağlık puanı
     arizaEsigi: 45,
@@ -2877,7 +2889,7 @@ footer {
       konvoySureCarpani: 1.35,
     },
     isTeklifSayisi: { min: 2, max: 4 },
-    garajTabanFiyat: { bati: 8e6, orta: 5e6, dogu: 3e6 },
+    garajTabanFiyat: { bati: 20e6, orta: 12e6, dogu: 7e6 },
     bolgeler: {
       bati: { ad: 'Batı', garajCarpani: 1.0, isTuru: 'resmi', risk: 0 },
       orta: { ad: 'Orta', garajCarpani: 0.6, isTuru: 'karma', risk: 0.05 },
@@ -2889,16 +2901,16 @@ footer {
       { no: 3, id: 'buyuk', ad: 'Büyük Garaj', emoji: '🏰', gorsel: 'garaj-buyuk.webp', kamyonKapasite: 10, fiyatCarpani: 8.0 },
     ],
     kamyonlar: [
-      { no: 1, id: 'scania', ad: 'Scania R', emoji: '🚛', gorsel: 'tir-scania.webp', fiyat: 5.5e6, kapasite: 45, hiz: 68, yakit: 0.45, motorSagligi: 100 },
-      { no: 2, id: 'volvo', ad: 'Volvo FH', emoji: '🚛', gorsel: 'tir-volvo.webp', fiyat: 6.0e6, kapasite: 48, hiz: 66, yakit: 0.48, motorSagligi: 100 },
-      { no: 3, id: 'man', ad: 'MAN TGX', emoji: '🚛', gorsel: 'tir-man.webp', fiyat: 5.0e6, kapasite: 42, hiz: 70, yakit: 0.42, motorSagligi: 100 },
-      { no: 4, id: 'daf', ad: 'DAF XF', emoji: '🚛', gorsel: 'tir-daf.webp', fiyat: 4.8e6, kapasite: 40, hiz: 72, yakit: 0.4, motorSagligi: 100 },
-      { no: 5, id: 'mercedes', ad: 'Mercedes Actros', emoji: '🚛', gorsel: 'tir-mercedes.webp', fiyat: 5.8e6, kapasite: 46, hiz: 67, yakit: 0.46, motorSagligi: 100 },
-      { no: 6, id: 'renault', ad: 'Renault T', emoji: '🚛', gorsel: 'tir-renault.webp', fiyat: 4.3e6, kapasite: 38, hiz: 74, yakit: 0.38, motorSagligi: 100 },
-      { no: 7, id: 'scania_s', ad: 'Scania S', emoji: '🚛', gorsel: 'tir-scania-s.webp', fiyat: 6.5e6, kapasite: 50, hiz: 66, yakit: 0.50, motorSagligi: 100 },
-      { no: 8, id: 'volvo_vnl', ad: 'Volvo VNL', emoji: '🚛', gorsel: 'tir-volvo-vnl.webp', fiyat: 6.8e6, kapasite: 52, hiz: 64, yakit: 0.52, motorSagligi: 100 },
-      { no: 9, id: 'iveco', ad: 'Iveco Stralis', emoji: '🚛', gorsel: 'tir-iveco.webp', fiyat: 4.5e6, kapasite: 40, hiz: 70, yakit: 0.40, motorSagligi: 100 },
-      { no: 10, id: 'kenworth', ad: 'Kenworth W900', emoji: '🚛', gorsel: 'tir-kenworth.webp', fiyat: 7.0e6, kapasite: 55, hiz: 62, yakit: 0.55, motorSagligi: 100 },
+      { no: 1, id: 'scania', ad: 'Scania R', emoji: '🚛', gorsel: 'tir-scania.webp', fiyat: 5.5e6, kapasite: 45, hiz: 68, yakitTl100km: 26000, motorSagligi: 100 },
+      { no: 2, id: 'volvo', ad: 'Volvo FH', emoji: '🚛', gorsel: 'tir-volvo.webp', fiyat: 6.0e6, kapasite: 48, hiz: 66, yakitTl100km: 27500, motorSagligi: 100 },
+      { no: 3, id: 'man', ad: 'MAN TGX', emoji: '🚛', gorsel: 'tir-man.webp', fiyat: 5.0e6, kapasite: 42, hiz: 70, yakitTl100km: 24500, motorSagligi: 100 },
+      { no: 4, id: 'daf', ad: 'DAF XF', emoji: '🚛', gorsel: 'tir-daf.webp', fiyat: 4.8e6, kapasite: 40, hiz: 72, yakitTl100km: 23500, motorSagligi: 100 },
+      { no: 5, id: 'mercedes', ad: 'Mercedes Actros', emoji: '🚛', gorsel: 'tir-mercedes.webp', fiyat: 5.8e6, kapasite: 46, hiz: 67, yakitTl100km: 26500, motorSagligi: 100 },
+      { no: 6, id: 'renault', ad: 'Renault T', emoji: '🚛', gorsel: 'tir-renault.webp', fiyat: 4.3e6, kapasite: 38, hiz: 74, yakitTl100km: 22500, motorSagligi: 100 },
+      { no: 7, id: 'scania_s', ad: 'Scania S', emoji: '🚛', gorsel: 'tir-scania-s.webp', fiyat: 6.5e6, kapasite: 50, hiz: 66, yakitTl100km: 28500, motorSagligi: 100 },
+      { no: 8, id: 'volvo_vnl', ad: 'Volvo VNL', emoji: '🚛', gorsel: 'tir-volvo-vnl.webp', fiyat: 6.8e6, kapasite: 52, hiz: 64, yakitTl100km: 29500, motorSagligi: 100 },
+      { no: 9, id: 'iveco', ad: 'Iveco Stralis', emoji: '🚛', gorsel: 'tir-iveco.webp', fiyat: 4.5e6, kapasite: 40, hiz: 70, yakitTl100km: 23000, motorSagligi: 100 },
+      { no: 10, id: 'kenworth', ad: 'Kenworth W900', emoji: '🚛', gorsel: 'tir-kenworth.webp', fiyat: 7.0e6, kapasite: 55, hiz: 62, yakitTl100km: 32000, motorSagligi: 100 },
     ],
     dorseler: [
       { no: 1, id: 'tenteli', ad: 'Tenteli Perdeli', emoji: '📦', gorsel: 'dorse-tenteli.webp', fiyat: 1.0e6, bonus: 0.2, cargo: ['genel', 'gida', 'insaat', 'degerli', 'kacak'] },
@@ -3927,7 +3939,7 @@ footer {
             <div>
               <div class="section-kicker">${ico('truck')} Bölüm 09b · Tır Şirketi &amp; Lojistik</div>
               <h2>ETS2 Tarzı Tır Şirketi</h2>
-              <p class="section-desc">Çiftlikten sonraki adım: Türkiye'nin 81 ilinden birinde garaj kur, markalı çekiciler al, dorse tak, iş al ve mesafeye göre gelir kazan. Tüm işlemler chat komutlarıyla.</p>
+              <p class="section-desc">Çiftlikten sonraki adım: Türkiye'nin 81 ilinde garaj kur (her ilde en fazla 1 garaj), markalı çekiciler al, dorse tak, iş al ve mesafeye göre gelir kazan. Tüm işlemler chat komutlarıyla.</p>
             </div>
           </div>
 
@@ -3945,7 +3957,7 @@ footer {
             <div class="card card-soft">
               <h3>Tır Ekonomisi &amp; Kurallar</h3>
               <ul class="meta-list">
-                <li><span>Yakıt</span><span class="val">iş brütünün %${Math.round(V.TIR.yakitOrani * 100)}'i (çekiciye göre) · seyahat ${V.TIR.yakitFiyat} TL / km</span></li>
+                <li><span>Yakıt</span><span class="val">çekici başına mesafe × TL/100km (örn. ${fmt((V.TIR.kamyonlar[0] || {}).yakitTl100km || 0)}/100km) · seyahat ${fmt(V.TIR.seyahatYakitTl100km || 0)}/100km</span></li>
                 <li><span>Tamir</span><span class="val">${V.TIR.tamirFiyat} TL / sağlık puanı</span></li>
                 <li><span>Arıza eşiği</span><span class="val">%${V.TIR.arizaEsigi} motor sağlığı</span></li>
                 <li><span>Yol çarpanı</span><span class="val">×${V.TIR.yolCarpani}</span></li>
@@ -3975,13 +3987,13 @@ footer {
           </div>
           <div style="height:12px"></div>
           <div class="note-box">
-            <strong>Komutlar:</strong> ${cmd('!garajal <il>')} · ${cmd('!garaj [il]')} · ${cmd('!garajım <il>')} · ${cmd('!tıral <model> <il>')} · ${cmd('!garajsat')} · ${cmd('!garajyukselt')} · ${cmd('!kamyonal <no>')} · ${cmd('!kamyonsat <slot>')} · ${cmd('!dorseal <no>')} · ${cmd('!dorsever <slot> <kamyon|@kişi>')} · ${cmd('!dorsegeri')} · ${cmd('!soforal @kişi|npc')} · ${cmd('!soforver <slot> @kişi|npc')} · ${cmd('!tirmaas <miktar>')} · ${cmd('!tirgelir')} · ${cmd('!isler')} · ${cmd('!isal <teklif> <kamyon>')} · ${cmd('!isbitir <kamyon>')} · ${cmd('!tamir <slot>')} · ${cmd('!mesafe <il>')} · ${cmd('!git <il>')} · ${cmd('!deneyim')} · ${cmd('!konvoyolustur')} · ${cmd('!konvoydavet @kişi')}
+            <strong>Komutlar:</strong> ${cmd('!garajal <il>')} · ${cmd('!garaj [il]')} · ${cmd('!garajım <il>')} · ${cmd('!tıral <model> <il>')} · ${cmd('!garajsat')} · ${cmd('!garajyukselt')} · ${cmd('!kamyonal <no>')} · ${cmd('!kamyonsat <slot>')} · ${cmd('!dorseal <no>')} · ${cmd('!dorsever otomatik')} · ${cmd('!dorsegeri')} · ${cmd('!soforal @kişi|npc')} · ${cmd('!soforver otomatik')} · ${cmd('!tirmaas <miktar>')} · ${cmd('!tirgelir')} · ${cmd('!isler')} · ${cmd('!isal <teklif> [kamyon]')} · ${cmd('!isbitir <kamyon>')} · ${cmd('!tamir <slot>')} · ${cmd('!mesafe <il>')} · ${cmd('!git <il>')} · ${cmd('!deneyim')} · ${cmd('!konvoyolustur')} · ${cmd('!konvoydavet @kişi')}
           </div>
           <div class="note-box">
             <strong>MAKRO Komutları:</strong> ${cmd('!makroisler')} · ${cmd('!makroisal <no> <kamyon>')} · ${cmd('!makroanlasma')} · ${cmd('!makroyakınlık')} · ${cmd('!makroharaç')} · ${cmd('!makrohat')} · ${cmd('!makroaile')}
           </div>
           <div class="note-box">
-            <strong>Not:</strong> Batı illeri pahalı (resmi işler), doğu illeri ucuz (kaçak riski). Mesafe haversine ×1.35 yol çarpanı. İş tamamlanınca garaj hedef ilde kalır (ışınlanma yok); ${cmd('!git <il>')} ile seyahat. Kendi dorseun bonus verir; dorsesiz işler işveren dorseuyla yapılır, bonus yok. MAKRO işleri %30-50 daha fazla öder ama polis riski taşır; konvoy halinde polis dokunamaz (%35 daha uzun sürer). MAKRO dışı doğu işleri haraç riski taşır. Şoför atanmış ve boşta olan her çekici ${V.TIR.pasifGelirDakika} TL/yay. dk pasif gelir üretir (çekici kapasitesiyle çarpılır); ${V.TIR.maasEnCok} TL'ye kadar şoför maaşı atanabilir. Garaj için önce çiftlik gerekir. Çiftlik sahibi sefere çıkmaz: her çekiciye şoför (@kişi ya da npc) atanır, şoförlü çekici işi kendi bitirir. Tır sürerken ${cmd('!üret')} ve ${cmd('!çalış')} kapalıdır.
+            <strong>Not:</strong> Batı illeri pahalı (resmi işler), doğu illeri ucuz (kaçak riski). Mesafe haversine ×1.35 yol çarpanı. İş tamamlanınca garaj kendi ilinde kalır; !garaj ile uzaktan başka garajına geçersin, oyuncu konumun !git ile değişir (garajlar yerinde kalır). Kendi dorseun bonus verir; dorsesiz işler işveren dorseuyla yapılır, bonus yok. MAKRO işleri daha fazla öder ama polis riski taşır; konvoy halinde polis dokunamaz (daha uzun sürer). MAKRO dışı doğu işleri haraç riski taşır. Şoför atanmış ve boşta olan her çekici pasif gelir üretir; NPC şoförler boşta kendi işlerini alır, yakıt ve tamiri sahibin hesabından düşer, brütün %30'u NPC'de kalır. Yakıt çekiciye göre 100 km başına TL cinsidir (kapasite için maks ağırlık/hacim daha sonra). Tır şirketi çiftlikten bağımsızdır; çiftlik sahibi/personeli sefere çıkamaz, çekiciyi şoför sürer. Tır sürerken ${cmd('!üret')} ve ${cmd('!çalış')} kapalıdır.
           </div>
 
         </section>
@@ -4159,7 +4171,7 @@ footer {
             <div>
               <div class="section-kicker">${ico('compass')} Bölüm 09c · Türkiye Haritası &amp; Trendler</div>
               <h2>81 İl — Trend Ürünler &amp; Sipariş Hacmi</h2>
-              <p class="section-desc">İllere tıklayın; her ilin trend ürünlerini ve 10 üzerinden sipariş hacmini görün. Harita renkleri sipariş hacmine göre boyanır (açık = düşük, koyu = yüksek).</p>
+              <p class="section-desc">İllere tıklayın; her ilin trend ürünlerini ve 10 üzerinden sipariş hacmini görün. Harita renkleri sipariş hacmine göre boyanır (açık = düşük, koyu = yüksek). Oyuncular haritada noktayla görünür; seferde olanların rotası çizgiyle çizilir.</p>
             </div>
           </div>
 
@@ -4167,6 +4179,7 @@ footer {
             <div>
               <div id="tr-map-container" class="tr-map-svg"></div>
               <div class="tr-map-legend"><span>1</span><div class="tr-map-legend-bar"></div><span>10</span></div>
+              <div class="tr-live-legend"><span class="tr-dot tr-dot-dur"></span> Oyuncu <span class="tr-dot tr-dot-yol"></span> Seferde (rota) <span class="tr-dot tr-dot-konvoy"></span> Konvoy</div>
             </div>
             <div class="tr-panel" id="tr-panel">
               <div class="tr-empty">Haritadan bir ile tıklayın.</div>
@@ -5038,7 +5051,7 @@ footer {
           <li><span>Fiyat</span><span class="val-gold">${fmt(k.fiyat)}</span></li>
           <li><span>Kapasite</span><span class="val">${k.kapasite}</span></li>
           <li><span>Hız</span><span class="val">${k.hiz} km/sa</span></li>
-          <li><span>Yakıt</span><span class="val">${k.yakit} /km</span></li>
+          <li><span>Yakıt</span><span class="val">${fmt(k.yakitTl100km || 0)} / 100 km</span></li>
         </ul>
       </div>
     `).join('');
@@ -5067,10 +5080,12 @@ footer {
     for (const il of iller) ilByAd[trLower(il.ad)] = il;
     const trendByIlNo = {};
     for (const t of trendler) trendByIlNo[t.ilNo] = t;
+    const ilAdByNo = {};
+    for (const il of iller) ilAdByNo[il.no] = il.ad;
 
-    // Canli harita verisi (oyuncular, yuk tasiyanlar)
+    // Canli harita verisi (oyuncular, konumlar, rotalar)
     let haritaVeri = null;
-    fetch('./harita.json', { cache: 'no-store' })
+    const haritaHazir = fetch('./harita.json', { cache: 'no-store' })
       .then((r) => r.ok ? r.json() : null)
       .then((d) => { haritaVeri = d; })
       .catch(() => { haritaVeri = null; });
@@ -5107,7 +5122,12 @@ footer {
               soforInfo = ` · ${o.soforSayisi} şoför`;
             }
             const cargoInfo = o.aktifKamyon > 0 ? ` · ${o.aktifKamyon} aktif yük` : '';
-            return `<div class="tr-oyuncu">${esc(o.ad)}${cargoInfo}${soforInfo}</div>`;
+            const avatar = o.foto ? `<img class="tr-avatar" src="${esc(o.foto)}" alt="" loading="lazy" referrerpolicy="no-referrer" />` : '';
+            const rotaInfo = o.rota
+              ? `<div class="tr-oyuncu-rota">${esc(ilAdByNo[o.rota.fromIlId] || '?')} → ${esc(ilAdByNo[o.rota.toIlId] || '?')} · %${Math.round((o.rota.ilerleme || 0) * 100)}${o.rota.yukAd ? ` · ${esc(o.rota.yukAd)}` : ''}</div>`
+              : '';
+            const konvoyInfo = o.rota && o.rota.konvoy ? `<div class="tr-oyuncu-konvoy">🚚 Konvoy ${esc(o.rota.konvoyAd || o.rota.konvoy)}</div>` : '';
+            return `<div class="tr-oyuncu">${avatar}<span class="tr-oyuncu-ad">${esc(o.ad)}</span>${cargoInfo}${soforInfo}${rotaInfo}${konvoyInfo}</div>`;
           }).join('') +
           '</div>';
       }
@@ -5121,6 +5141,76 @@ footer {
       `;
     };
 
+    // Oyuncu noktalari ve sefer rotalari (SVG ustune cizilir): konvoy mavisi, Kick foto halkasi
+    function canliKatmanCiz(svgEl, merkez) {
+      if (!svgEl) return;
+      const NS = 'http://www.w3.org/2000/svg';
+      const vb = svgEl.viewBox && svgEl.viewBox.baseVal;
+      const o = vb && vb.width ? Math.max(0.8, vb.width / 1000) : 1;
+      const kat = document.createElementNS(NS, 'g');
+      kat.setAttribute('pointer-events', 'none');
+      const ekle = (ad, oz) => {
+        const e = document.createElementNS(NS, ad);
+        Object.keys(oz).forEach((k) => e.setAttribute(k, oz[k]));
+        kat.appendChild(e);
+        return e;
+      };
+      const yaz = (x, y, metin, renk) => {
+        const tx = ekle('text', {
+          x: x, y: y, fill: renk, 'font-size': 9 * o,
+          'paint-order': 'stroke', stroke: '#0b1220', 'stroke-width': 2.4 * o, 'stroke-linejoin': 'round',
+        });
+        tx.textContent = metin;
+        return tx;
+      };
+      const adIl = (no) => ilAdByNo[Number(no)] || '?';
+      const ayniIl = {};
+      const renkler = { rota: '#f59e0b', konvoy: '#3b82f6' };
+      // profil fotoğraflı nokta: halka + <image>; yoksa renkli daire (zararsız fallback)
+      const noktaCiz = (x, y, kisi, renk, buyuk = false) => {
+        const rr = (buyuk ? 4.4 : 3.6) * o;
+        if (kisi.foto) {
+          ekle('image', {
+            x: x - rr, y: y - rr, width: rr * 2, height: rr * 2,
+            href: kisi.foto, preserveAspectRatio: 'xMidYMid slice', 'clip-path': 'url(#trFotoClip)',
+          });
+          ekle('circle', { cx: x, cy: y, r: rr, fill: 'none', stroke: renk, 'stroke-width': (buyuk ? 1.6 : 1.1) * o });
+        } else {
+          ekle('circle', { cx: x, cy: y, r: rr, fill: renk, stroke: '#0b1220', 'stroke-width': 1 * o });
+        }
+      };
+      for (const kisi of (haritaVeri.oyuncular || [])) {
+        const r = kisi.rota;
+        if (r && merkez[Number(r.fromIlId)] && merkez[Number(r.toIlId)]) {
+          const a = merkez[Number(r.fromIlId)];
+          const b = merkez[Number(r.toIlId)];
+          const konvoyMu = Boolean(r.konvoy || kisi.konvoy);
+          const renk = konvoyMu ? renkler.konvoy : renkler.rota;
+          const gen = (konvoyMu ? 3.2 : 1.5) * o;
+          ekle('line', {
+            x1: a.x, y1: a.y, x2: b.x, y2: b.y,
+            stroke: renk, 'stroke-width': gen,
+            'stroke-dasharray': `${3 * o} ${3 * o}`, 'stroke-linecap': 'round', opacity: 0.95,
+          });
+          const t = Math.max(0, Math.min(1, Number(r.ilerleme) || 0));
+          const x = a.x + (b.x - a.x) * t;
+          const y = a.y + (b.y - a.y) * t;
+          noktaCiz(x, y, kisi, renk, konvoyMu);
+          let etiket = `${kisi.ad} · ${adIl(r.fromIlId)}→${adIl(r.toIlId)} %${Math.round(t * 100)}`;
+          if (konvoyMu) etiket = `Konvoy ${r.konvoyAd || r.konvoy || kisi.konvoy} · ${kisi.ad} · %${Math.round(t * 100)}`;
+          yaz(x + 5 * o, y - 4 * o, etiket, konvoyMu ? '#93c5fd' : '#fde68a');
+          continue;
+        }
+        const m = merkez[Number(kisi.ilId)];
+        if (!m) continue;
+        const sira = (ayniIl[kisi.ilId] = (ayniIl[kisi.ilId] || 0) + 1) - 1;
+        const konvoyMu = Boolean(kisi.konvoy);
+        noktaCiz(m.x, m.y, kisi, konvoyMu ? renkler.konvoy : '#22c55e');
+        yaz(m.x + 5 * o, m.y + 3 * o + sira * 10 * o, kisi.ad, konvoyMu ? '#93c5fd' : '#dcfce7');
+      }
+      svgEl.appendChild(kat);
+    }
+
     const svgUrl = 'https://cdn.jsdelivr.net/gh/ali-han/Turkey-SVG-Map/src/turkey.svg';
     fetch(svgUrl, { cache: 'force-cache' })
       .then((r) => r.text())
@@ -5131,7 +5221,21 @@ footer {
           svg.setAttribute('width', '100%');
           svg.classList.add('tr-map-svg');
         }
-        let selected = null;
+        // Foto halkasi icin clipPath (canli katman <image> ile kullanir)
+        if (svg && !svg.querySelector('#trFotoClip')) {
+          const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+          const cp = document.createElementNS('http://www.w3.org/2000/svg', 'clipPath');
+          cp.setAttribute('id', 'trFotoClip');
+          const cc = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          cc.setAttribute('r', '0.5');
+          cc.setAttribute('cx', '0.5');
+          cc.setAttribute('cy', '0.5');
+          cp.setAttribute('clipPathUnits', 'objectBoundingBox');
+          cp.appendChild(cc);
+          defs.appendChild(cp);
+          svg.insertBefore(defs, svg.firstChild);
+        }
+        let selected = null; // trFotoClipDefs
         mapEl.querySelectorAll('g[data-city-name]').forEach((g) => {
           const ad = g.getAttribute('data-city-name');
           const il = ilByAd[trLower(ad)];
@@ -5140,25 +5244,6 @@ footer {
             if (t) p.setAttribute('fill', siparisRenk(t.siparis));
             else p.setAttribute('fill', '#334155');
           });
-          // Oyuncu marker: aktif yuk tasiyan oyuncu varsa nokta ekle
-          if (haritaVeri && haritaVeri.sehirOyuncular && il && haritaVeri.sehirOyuncular[il.no]) {
-            const oyuncular = haritaVeri.sehirOyuncular[il.no];
-            const aktifToplam = oyuncular.reduce((a, o) => a + (o.aktifKamyon || 0), 0);
-            if (aktifToplam > 0) {
-              // Add a small circle marker
-              const bbox = g.getBBox ? g.getBBox() : null;
-              if (bbox) {
-                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-                circle.setAttribute('cx', bbox.x + bbox.width / 2);
-                circle.setAttribute('cy', bbox.y + bbox.height / 2);
-                circle.setAttribute('r', '4');
-                circle.setAttribute('fill', '#f59e0b');
-                circle.setAttribute('stroke', '#fff');
-                circle.setAttribute('stroke-width', '1');
-                g.appendChild(circle);
-              }
-            }
-          }
           g.addEventListener('mouseenter', () => {
             g.classList.add('tr-hover');
             if (selected) selected.classList.remove('tr-selected');
@@ -5167,6 +5252,20 @@ footer {
             goster(ad);
           });
           g.addEventListener('mouseleave', () => g.classList.remove('tr-hover'));
+        });
+
+        // Oyuncu noktalari ve rotalari, harita verisi hazir olunca
+        haritaHazir.then(() => {
+          if (!haritaVeri || !Array.isArray(haritaVeri.oyuncular)) return; // bos liste: katman yine de cizilir (bos katman)
+          // 81 il grubunda transform yok: bbox merkezi dogrudan kullanilir
+          const merkez = {};
+          mapEl.querySelectorAll('g[data-city-name]').forEach((gg) => {
+            const il = ilByAd[trLower(gg.getAttribute('data-city-name'))];
+            if (!il || !gg.getBBox) return;
+            const bb = gg.getBBox();
+            merkez[il.no] = { x: bb.x + bb.width / 2, y: bb.y + bb.height / 2 };
+          });
+          canliKatmanCiz(svg, merkez);
         });
       })
       .catch((e) => {

@@ -994,8 +994,9 @@
     maasVarsayilan: { kucuk: 60e3, orta: 120e3, buyuk: 200e3 },
     npcSofor: { ucret: 250e3, isimler: ['Ahmet', 'Mehmet', 'Ayşe', 'Emre', 'Zeynep', 'Hasan'] },
     pasifGelirDakika: 100,
-    yakitFiyat: 35, // TL/km (seyahat)
-    yakitOrani: 0.15, // iş yakıtı: brüt ödülün payı
+    seyahatYakitTl100km: 25000, // seyahat yakıtı: 100 km'de TL (çekici yoksa)
+    npcPay: 0.30, // NPC şoförün kazandığı brütün kendi payı
+    npcIsAralikDk: 20, // NPC şoför boştayken kaç yayın dakikasında iş arar
     isSureCarpani: 0.5, // mesafe süresi katsayısı (yayın dakikası)
     tamirFiyat: 6000, // TL / motor sağlık puanı
     arizaEsigi: 45,
@@ -1026,7 +1027,7 @@
       konvoySureCarpani: 1.35,
     },
     isTeklifSayisi: { min: 2, max: 4 },
-    garajTabanFiyat: { bati: 8e6, orta: 5e6, dogu: 3e6 },
+    garajTabanFiyat: { bati: 20e6, orta: 12e6, dogu: 7e6 },
     bolgeler: {
       bati: { ad: 'Batı', garajCarpani: 1.0, isTuru: 'resmi', risk: 0 },
       orta: { ad: 'Orta', garajCarpani: 0.6, isTuru: 'karma', risk: 0.05 },
@@ -1038,16 +1039,16 @@
       { no: 3, id: 'buyuk', ad: 'Büyük Garaj', emoji: '🏰', gorsel: 'garaj-buyuk.webp', kamyonKapasite: 10, fiyatCarpani: 8.0 },
     ],
     kamyonlar: [
-      { no: 1, id: 'scania', ad: 'Scania R', emoji: '🚛', gorsel: 'tir-scania.webp', fiyat: 5.5e6, kapasite: 45, hiz: 68, yakit: 0.45, motorSagligi: 100 },
-      { no: 2, id: 'volvo', ad: 'Volvo FH', emoji: '🚛', gorsel: 'tir-volvo.webp', fiyat: 6.0e6, kapasite: 48, hiz: 66, yakit: 0.48, motorSagligi: 100 },
-      { no: 3, id: 'man', ad: 'MAN TGX', emoji: '🚛', gorsel: 'tir-man.webp', fiyat: 5.0e6, kapasite: 42, hiz: 70, yakit: 0.42, motorSagligi: 100 },
-      { no: 4, id: 'daf', ad: 'DAF XF', emoji: '🚛', gorsel: 'tir-daf.webp', fiyat: 4.8e6, kapasite: 40, hiz: 72, yakit: 0.4, motorSagligi: 100 },
-      { no: 5, id: 'mercedes', ad: 'Mercedes Actros', emoji: '🚛', gorsel: 'tir-mercedes.webp', fiyat: 5.8e6, kapasite: 46, hiz: 67, yakit: 0.46, motorSagligi: 100 },
-      { no: 6, id: 'renault', ad: 'Renault T', emoji: '🚛', gorsel: 'tir-renault.webp', fiyat: 4.3e6, kapasite: 38, hiz: 74, yakit: 0.38, motorSagligi: 100 },
-      { no: 7, id: 'scania_s', ad: 'Scania S', emoji: '🚛', gorsel: 'tir-scania-s.webp', fiyat: 6.5e6, kapasite: 50, hiz: 66, yakit: 0.50, motorSagligi: 100 },
-      { no: 8, id: 'volvo_vnl', ad: 'Volvo VNL', emoji: '🚛', gorsel: 'tir-volvo-vnl.webp', fiyat: 6.8e6, kapasite: 52, hiz: 64, yakit: 0.52, motorSagligi: 100 },
-      { no: 9, id: 'iveco', ad: 'Iveco Stralis', emoji: '🚛', gorsel: 'tir-iveco.webp', fiyat: 4.5e6, kapasite: 40, hiz: 70, yakit: 0.40, motorSagligi: 100 },
-      { no: 10, id: 'kenworth', ad: 'Kenworth W900', emoji: '🚛', gorsel: 'tir-kenworth.webp', fiyat: 7.0e6, kapasite: 55, hiz: 62, yakit: 0.55, motorSagligi: 100 },
+      { no: 1, id: 'scania', ad: 'Scania R', emoji: '🚛', gorsel: 'tir-scania.webp', fiyat: 5.5e6, kapasite: 45, hiz: 68, yakitTl100km: 26000, motorSagligi: 100 },
+      { no: 2, id: 'volvo', ad: 'Volvo FH', emoji: '🚛', gorsel: 'tir-volvo.webp', fiyat: 6.0e6, kapasite: 48, hiz: 66, yakitTl100km: 27500, motorSagligi: 100 },
+      { no: 3, id: 'man', ad: 'MAN TGX', emoji: '🚛', gorsel: 'tir-man.webp', fiyat: 5.0e6, kapasite: 42, hiz: 70, yakitTl100km: 24500, motorSagligi: 100 },
+      { no: 4, id: 'daf', ad: 'DAF XF', emoji: '🚛', gorsel: 'tir-daf.webp', fiyat: 4.8e6, kapasite: 40, hiz: 72, yakitTl100km: 23500, motorSagligi: 100 },
+      { no: 5, id: 'mercedes', ad: 'Mercedes Actros', emoji: '🚛', gorsel: 'tir-mercedes.webp', fiyat: 5.8e6, kapasite: 46, hiz: 67, yakitTl100km: 26500, motorSagligi: 100 },
+      { no: 6, id: 'renault', ad: 'Renault T', emoji: '🚛', gorsel: 'tir-renault.webp', fiyat: 4.3e6, kapasite: 38, hiz: 74, yakitTl100km: 22500, motorSagligi: 100 },
+      { no: 7, id: 'scania_s', ad: 'Scania S', emoji: '🚛', gorsel: 'tir-scania-s.webp', fiyat: 6.5e6, kapasite: 50, hiz: 66, yakitTl100km: 28500, motorSagligi: 100 },
+      { no: 8, id: 'volvo_vnl', ad: 'Volvo VNL', emoji: '🚛', gorsel: 'tir-volvo-vnl.webp', fiyat: 6.8e6, kapasite: 52, hiz: 64, yakitTl100km: 29500, motorSagligi: 100 },
+      { no: 9, id: 'iveco', ad: 'Iveco Stralis', emoji: '🚛', gorsel: 'tir-iveco.webp', fiyat: 4.5e6, kapasite: 40, hiz: 70, yakitTl100km: 23000, motorSagligi: 100 },
+      { no: 10, id: 'kenworth', ad: 'Kenworth W900', emoji: '🚛', gorsel: 'tir-kenworth.webp', fiyat: 7.0e6, kapasite: 55, hiz: 62, yakitTl100km: 32000, motorSagligi: 100 },
     ],
     dorseler: [
       { no: 1, id: 'tenteli', ad: 'Tenteli Perdeli', emoji: '📦', gorsel: 'dorse-tenteli.webp', fiyat: 1.0e6, bonus: 0.2, cargo: ['genel', 'gida', 'insaat', 'degerli', 'kacak'] },
