@@ -5101,6 +5101,15 @@ footer {
     `).join('');
   }
 
+  let haritaYenile = null; // haritaCanliYenileme
+
+  function tarihYazOnce(iso) {
+    if (!iso) return '—';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '—';
+    return d.toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  }
+
   function turkiyeHaritasiCiz() {
     const mapEl = document.getElementById('tr-map-container');
     const panelEl = document.getElementById('tr-panel');
@@ -5118,6 +5127,9 @@ footer {
 
     // Canli harita verisi (oyuncular, konumlar, rotalar)
     let haritaVeri = null;
+    let seciliAd = null;
+    let haritaSvg = null;
+    let haritaMerkez = null;
     const haritaHazir = fetch('./harita.json', { cache: 'no-store' })
       .then((r) => r.ok ? r.json() : null)
       .then((d) => { haritaVeri = d; })
@@ -5134,6 +5146,7 @@ footer {
     };
 
     const goster = (ad) => {
+      seciliAd = ad;
       const il = ilByAd[trLower(ad)];
       const t = il ? trendByIlNo[il.no] : null;
       if (!il) { panelEl.innerHTML = `<div class="tr-empty">${esc(ad)} bilgisi yok.</div>`; return; }
@@ -5178,10 +5191,13 @@ footer {
     // Oyuncu noktalari ve sefer rotalari (SVG ustune cizilir): konvoy mavisi, Kick foto halkasi
     function canliKatmanCiz(svgEl, merkez) {
       if (!svgEl) return;
+      const eskiKatman = svgEl.querySelector('#tr-canli-katman');
+      if (eskiKatman) eskiKatman.remove();
       const NS = 'http://www.w3.org/2000/svg';
       const vb = svgEl.viewBox && svgEl.viewBox.baseVal;
       const o = vb && vb.width ? Math.max(0.8, vb.width / 1000) : 1;
       const kat = document.createElementNS(NS, 'g');
+      kat.setAttribute('id', 'tr-canli-katman');
       kat.setAttribute('pointer-events', 'none');
       const ekle = (ad, oz) => {
         const e = document.createElementNS(NS, ad);
@@ -5245,6 +5261,22 @@ footer {
       svgEl.appendChild(kat);
     }
 
+    async function haritaVerisiniYenile() {
+      try {
+        const r = await fetch('./harita.json', { cache: 'no-store' });
+        if (!r.ok) return;
+        const d = await r.json();
+        if (!d || !Array.isArray(d.oyuncular)) return;
+        if (haritaVeri && d.guncelleme && haritaVeri.guncelleme && d.guncelleme <= haritaVeri.guncelleme) return;
+        haritaVeri = d;
+        const guncEl2 = document.getElementById('tr-guncelleme');
+        if (guncEl2 && haritaVeri.guncelleme) guncEl2.textContent = '· ' + tarihYazOnce(haritaVeri.guncelleme) + ' güncellendi';
+        if (haritaSvg && haritaMerkez) canliKatmanCiz(haritaSvg, haritaMerkez);
+        if (seciliAd) goster(seciliAd);
+      } catch (e) { /* sessiz */ }
+    }
+    haritaYenile = haritaVerisiniYenile;
+
     const svgUrl = 'https://cdn.jsdelivr.net/gh/ali-han/Turkey-SVG-Map/src/turkey.svg';
     fetch(svgUrl, { cache: 'force-cache' })
       .then((r) => r.text())
@@ -5301,6 +5333,8 @@ footer {
             const bb = gg.getBBox();
             merkez[il.no] = { x: bb.x + bb.width / 2, y: bb.y + bb.height / 2 };
           });
+          haritaSvg = svg;
+          haritaMerkez = merkez;
           canliKatmanCiz(svg, merkez);
         });
       })
@@ -5978,6 +6012,20 @@ footer {
   unvanlariCiz();
   ligiCiz();
   takimlariCiz();
+  // Canli veri: lig ve haritayi 60 saniyede bir sessizce yenile (arama/siralama durumdan korunur)
+  setInterval(async () => {
+    try {
+      const r = await fetch('./lig.json', { cache: 'no-store' });
+      if (r.ok) {
+        const d = await r.json();
+        if (d && (!CANLI_LIG || !CANLI_LIG.guncelleme || d.guncelleme !== CANLI_LIG.guncelleme)) {
+          CANLI_LIG = d;
+          takimlariCiz();
+        }
+      }
+    } catch (e) { /* sessiz */ }
+    if (haritaYenile) haritaYenile();
+  }, 60000);
   olaylariBagla();
 })();
 
