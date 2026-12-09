@@ -892,7 +892,7 @@
   const CIFTLIK = {
     depoSaat: 6,
     uretBeklemeSn: 180,
-    uretOran: 0.25, // !üret: saatlik üretimin çeyreği (3 dk bekleme → 20 basış/sa = 5x, pasifle 6x)
+    uretOran: 0.25, // !üret: sadece makinelerin saatlik üretiminin çeyreği (hayvan üretimi pasif akar, !üret hayvanı çalıştırmaz)
     maxEleman: 4,
     elemanPay: 0.40,
     satisIadeOran: 0.50,
@@ -991,9 +991,9 @@
     soforPay: 0.35,
     satisIadeOran: 0.50,
     maasEnCok: 2e6,
-    maasVarsayilan: { kucuk: 60e3, orta: 120e3, buyuk: 200e3 },
+    maasVarsayilan: { kucuk: 60e3, orta: 120e3, buyuk: 120e3 },
     npcSofor: { ucret: 250e3, isimler: ['Ahmet', 'Mehmet', 'Ayşe', 'Emre', 'Zeynep', 'Hasan'] },
-    pasifGelirDakika: 100,
+    pasifGelirDakika: 30, // boş çekici pasif geliri: job netinin ~%5'i/dk; yüksek değer boşta bırakmayı seferden iyi yapıyordu
     seyahatYakitTl100km: 25000, // seyahat yakıtı: 100 km'de TL (çekici yoksa)
     // Şehir yakıtı: gerçek motorin farkı en ucuz İstanbul / en pahalı Hakkâri arasında ~%3; oyunda görünür olsun diye ~4 kat büyütüldü. Taban fiyat (25000 ve çekici yakıtları) aynı kalır, yalnız il çarpanı uygulanır.
     yakitBolgeCarpani: { bati: 0.98, orta: 1.0, dogu: 1.06 },
@@ -1002,7 +1002,11 @@
     yipranmaKmBasina: 0.01, // her 100 km ≈ 1 motor sağlığı puanı yıpranma
     npcPay: 0.30, // NPC şoförün kazandığı brütün kendi payı
     npcIsAralikDk: 20, // NPC şoför boştayken kaç yayın dakikasında iş arar
-    isSureCarpani: 0.5, // mesafe süresi katsayısı (yayın dakikası)
+    isSureCarpani: 0.15, // mesafe süresi katsayısı (yayın dakikası) — sefer ~1,5-2 saat; eskisi 0.5 çok uzundu (2026 denge: kazma < doktor < çiftlik < tır filosu)
+    isUcretCarpani: 2.2, // sefer ücreti çarpanı — tabanFiyat×mesafe üstüne; filo saatliği doktordan üste çıkar
+    insanSoforUcretCarpani: 4, // gerçek şoför seferi: ücret ×4 (bonus; şoför zorunlu değil)
+    insanSoforSureCarpani: 0.7, // gerçek şoför seferi: süre %30 kısalır
+    insanSoforPay: 0.5, // gerçek şoför: brütün %50'si sefer payı (maaş + pasif payından ayrı)
     tamirFiyat: 6000, // TL / motor sağlık puanı
     arizaEsigi: 45,
     arizaSans: 0.22,
@@ -1028,7 +1032,7 @@
       itibarAzalis: 3,
       itibarZamanAsimi: 2,
       itibarEsikleri: { yabanci: 0, taninmis: 50, guvenilir: 150, aile: 300 },
-      konvoyBonus: 0.40,
+      konvoyBonus: 0.15,
       konvoySureCarpani: 1.35,
     },
     isTeklifSayisi: { min: 2, max: 4 },
