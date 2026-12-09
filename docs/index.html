@@ -2843,6 +2843,7 @@ footer {
     satisIadeOran: 0.50,
     maasEnCok: 2e6,
     maasVarsayilan: { kucuk: 60e3, orta: 120e3, buyuk: 200e3 },
+    npcSofor: { ucret: 250e3, isimler: ['Ahmet', 'Mehmet', 'Ayşe', 'Emre', 'Zeynep', 'Hasan'] },
     pasifGelirDakika: 100,
     yakitFiyat: 35, // TL/km (seyahat)
     yakitOrani: 0.15, // iş yakıtı: brüt ödülün payı
@@ -3974,13 +3975,13 @@ footer {
           </div>
           <div style="height:12px"></div>
           <div class="note-box">
-            <strong>Komutlar:</strong> ${cmd('!garajal <il>')} · ${cmd('!garaj')} · ${cmd('!garajsat')} · ${cmd('!garajyukselt')} · ${cmd('!kamyonal <no>')} · ${cmd('!kamyonsat <slot>')} · ${cmd('!dorseal <no>')} · ${cmd('!dorsever <slot> <kamyon|@kişi>')} · ${cmd('!dorsegeri')} · ${cmd('!soforal @kişi')} · ${cmd('!soforver <slot> @kişi')} · ${cmd('!tirmaas <miktar>')} · ${cmd('!tirgelir')} · ${cmd('!isler')} · ${cmd('!isal <teklif> <kamyon>')} · ${cmd('!isbitir <kamyon>')} · ${cmd('!tamir <slot>')} · ${cmd('!mesafe <il>')} · ${cmd('!git <il>')} · ${cmd('!deneyim')} · ${cmd('!konvoyolustur')} · ${cmd('!konvoydavet @kişi')}
+            <strong>Komutlar:</strong> ${cmd('!garajal <il>')} · ${cmd('!garaj')} · ${cmd('!garajsat')} · ${cmd('!garajyukselt')} · ${cmd('!kamyonal <no>')} · ${cmd('!kamyonsat <slot>')} · ${cmd('!dorseal <no>')} · ${cmd('!dorsever <slot> <kamyon|@kişi>')} · ${cmd('!dorsegeri')} · ${cmd('!soforal @kişi|npc')} · ${cmd('!soforver <slot> @kişi|npc')} · ${cmd('!tirmaas <miktar>')} · ${cmd('!tirgelir')} · ${cmd('!isler')} · ${cmd('!isal <teklif> <kamyon>')} · ${cmd('!isbitir <kamyon>')} · ${cmd('!tamir <slot>')} · ${cmd('!mesafe <il>')} · ${cmd('!git <il>')} · ${cmd('!deneyim')} · ${cmd('!konvoyolustur')} · ${cmd('!konvoydavet @kişi')}
           </div>
           <div class="note-box">
             <strong>MAKRO Komutları:</strong> ${cmd('!makroisler')} · ${cmd('!makroisal <no> <kamyon>')} · ${cmd('!makroanlasma')} · ${cmd('!makroyakınlık')} · ${cmd('!makroharaç')} · ${cmd('!makrohat')} · ${cmd('!makroaile')}
           </div>
           <div class="note-box">
-            <strong>Not:</strong> Batı illeri pahalı (resmi işler), doğu illeri ucuz (kaçak riski). Mesafe haversine ×1.35 yol çarpanı. İş tamamlanınca garaj hedef ilde kalır (ışınlanma yok); ${cmd('!git <il>')} ile seyahat. Kendi dorseun bonus verir; dorsesiz işler işveren dorseuyla yapılır, bonus yok. MAKRO işleri %30-50 daha fazla öder ama polis riski taşır; konvoy halinde polis dokunamaz (%35 daha uzun sürer). MAKRO dışı doğu işleri haraç riski taşır. Şoför atanmış ve boşta olan her çekici ${V.TIR.pasifGelirDakika} TL/yay. dk pasif gelir üretir (çekici kapasitesiyle çarpılır); ${V.TIR.maasEnCok} TL'ye kadar şoför maaşı atanabilir. Garaj için önce çiftlik gerekir; tır işi sürerken ${cmd('!üret')} ve ${cmd('!çalış')} kapalıdır.
+            <strong>Not:</strong> Batı illeri pahalı (resmi işler), doğu illeri ucuz (kaçak riski). Mesafe haversine ×1.35 yol çarpanı. İş tamamlanınca garaj hedef ilde kalır (ışınlanma yok); ${cmd('!git <il>')} ile seyahat. Kendi dorseun bonus verir; dorsesiz işler işveren dorseuyla yapılır, bonus yok. MAKRO işleri %30-50 daha fazla öder ama polis riski taşır; konvoy halinde polis dokunamaz (%35 daha uzun sürer). MAKRO dışı doğu işleri haraç riski taşır. Şoför atanmış ve boşta olan her çekici ${V.TIR.pasifGelirDakika} TL/yay. dk pasif gelir üretir (çekici kapasitesiyle çarpılır); ${V.TIR.maasEnCok} TL'ye kadar şoför maaşı atanabilir. Garaj için önce çiftlik gerekir. Çiftlik sahibi sefere çıkmaz: her çekiciye şoför (@kişi ya da npc) atanır, şoförlü çekici işi kendi bitirir. Tır sürerken ${cmd('!üret')} ve ${cmd('!çalış')} kapalıdır.
           </div>
 
         </section>
