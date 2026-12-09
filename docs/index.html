@@ -58,7 +58,9 @@ body {
   font-variant-numeric: tabular-nums;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  /* clip, hidden'in aksine kaydirma kabi olusturmaz; yapiskan topbar bozulmaz */
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 a {
@@ -5623,7 +5625,6 @@ footer {
         if (!list.length) return;
         dd._sel = ((i % list.length) + list.length) % list.length;
         list.forEach((a, idx) => a.classList.toggle('selected', idx === dd._sel));
-        try { list[dd._sel].scrollIntoView({ block: 'nearest' }); } catch (e) {}
       }
       dd._setSelected = setSelected;
       dd._items = items;
@@ -5674,11 +5675,10 @@ footer {
         });
 
     // Dropdown acikken sayfa scroll'unu engelle; tekerlek secimi degistirir
-    // Dropdown acikken sayfa scroll'unu kilitle (body overflow hidden) — tekerlek sadece secim icin
+    // Sadece html'e overflow hidden ver: body'ye de vermek yapiskan (sticky) topbar'i bozar
     const dropdownLockObserver = new MutationObserver(() => {
       const anyOpen = !!document.querySelector('.nav-dropdown.open');
       document.documentElement.style.overflow = anyOpen ? 'hidden' : '';
-      document.body.style.overflow = anyOpen ? 'hidden' : '';
     });
     document.querySelectorAll('.nav-dropdown').forEach((dd) => dropdownLockObserver.observe(dd, { attributes: true, attributeFilter: ['class'] }));
 
